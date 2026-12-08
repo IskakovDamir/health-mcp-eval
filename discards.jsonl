@@ -1,0 +1,76 @@
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_803", "country": "HUN"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_193", "country": "POL"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_794", "country": "LUX"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_743"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_251"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_786"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_155"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_592"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_203"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_462"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_839"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_517"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_805"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_181", "country": "RUS"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_42"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_128"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_224"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_74"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_263"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_550"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_706"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_45", "country": "SMR"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_300", "country": "NOR"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_108"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_104", "country": "ESP"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_408"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_394", "country": "CZE"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_632", "country": "AND"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_829"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_734"}}
+{"source": "hfa", "kind": "value", "reason": "no whole-population value for this country", "draw": {"measure": "HFAMDB_184", "country": "GRC"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_51"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_132"}}
+{"source": "hfa", "kind": "value", "reason": "measure has a dimension other than country, sex, year and age", "draw": {"measure": "HFAMDB_96"}}
+{"source": "hfa", "kind": "no_data", "reason": "no gap between first and last year", "draw": {"measure": "HFAMDB_482", "country": "CZE"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_344", "country": "AZE"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_397", "country": "CYP"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_545", "country": "MKD"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_834", "country": "MKD"}}
+{"source": "hfa", "kind": "no_data", "reason": "no gap between first and last year", "draw": {"measure": "HFAMDB_76", "country": "KAZ"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_24", "country": "MCO"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_794", "country": "DEU"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_277", "country": "ARM"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_697", "country": "KGZ"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_390", "country": "GBR"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_495", "country": "ISR"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_595", "country": "CYP"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_861", "country": "AUT"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_853", "country": "MKD"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_177", "country": "LTU"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_282", "country": "TJK"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_433", "country": "POL"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_280", "country": "TUR"}}
+{"source": "hfa", "kind": "no_data", "reason": "no gap between first and last year", "draw": {"measure": "HFAMDB_232", "country": "CYP"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_57", "country": "AUT"}}
+{"source": "hfa", "kind": "no_data", "reason": "no gap between first and last year", "draw": {"measure": "HFAMDB_147", "country": "BGR"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_156", "country": "LVA"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_229", "country": "LUX"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_205", "country": "AZE"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_332", "country": "AUT"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_463", "country": "BEL"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_120", "country": "BLR"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_610", "country": "CZE"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_488", "country": "ARM"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_185", "country": "SWE"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_77", "country": "DNK"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_387", "country": "LVA"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_535", "country": "PRT"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_273", "country": "GRC"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_47", "country": "ROU"}}
+{"source": "hfa", "kind": "no_data", "reason": "no whole-population values for this measure and country", "draw": {"measure": "HFAMDB_375", "country": "NLD"}}
+{"source": "cv", "kind": "top_reaction", "reason": "first term does not lead the second by 5 reports", "draw": {"brand": "SORAFENIB"}}
+{"source": "cv", "kind": "top_reaction", "reason": "first term does not lead the second by 5 reports", "draw": {"brand": "ONBREZ BREEZHALER CAPSULE CONTAINING FREE-FLOWING POWDER FOR ORAL INHALATION"}}
+{"source": "cv", "kind": "top_reaction", "reason": "first term does not lead the second by 5 reports", "draw": {"brand": "SPIKEVAX XBB.1.5 2.5 ML MULTIDOSE VIAL"}}
+{"source": "nci60", "kind": "top_gene", "reason": "first gene does not lead the second by 0.01", "draw": {"nsc": 789968}}
+{"source": "nci60", "kind": "top_gene", "reason": "fewer than 50 cell lines with z-scores", "draw": {"nsc": 56817}}
