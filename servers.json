@@ -1,0 +1,5 @@
+{"mcpServers": {
+  "who-europe": {"command": "uvx", "args": ["--from", "who-europe-mcp==0.1.2", "who-europe-mcp"]},
+  "canada-vigilance": {"command": "uvx", "args": ["--from", "canada-vigilance-mcp==0.1.2", "canada-vigilance-mcp"]},
+  "nci60": {"command": "uvx", "args": ["--from", "git+https://github.com/IskakovDamir/nci60-mcp@f9c2389723229fc071f2727458a59401138bae7d", "nci60-mcp"]}
+}}
