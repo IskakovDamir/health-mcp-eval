@@ -22,6 +22,7 @@ jobs:
       - name: Scores match a fresh scoring of the records
         run: |
           uv run score.py --questions questions.jsonl --runs runs > /dev/null
-          git diff --exit-code runs/scores.json runs/summary.json
+          uv run score.py --questions questions.jsonl --runs rerun_awake > /dev/null
+          git diff --exit-code runs rerun_awake
       - name: RESULTS.md matches the records
         run: uv run report.py --check

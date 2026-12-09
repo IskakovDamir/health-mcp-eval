@@ -94,3 +94,13 @@ A pilot on three practice questions that are not in the set (`practice.jsonl`) r
 ## Open before the first run (Damir)
 
 - Decided 2026-12-09: Claude Code in headless mode on Damir's subscription (Run protocol above).
+
+## Amendment of 2026-12-09, after the run: the machine slept during part of the run
+
+Found the same day while looking for the cause of the three server sessions in which a server failed to connect. The first version of RESULTS.md attributed them to servers starting while three sessions ran at once; that was a guess, and the machine's power log shows another cause.
+
+- The runs were made on a laptop. `pmset -g log` shows that its lid was closed, on battery power, from 2026-12-08T23:13Z to 2026-12-09T07:08Z and again from 07:27Z to 07:31Z. With the lid closed macOS sleeps and wakes for a few seconds at a time, and the sessions advanced only in those moments. The events are stored in `runs/power_log.tsv` (time, event, reason and power source, with nothing else from the log).
+- A run counts as overlapping sleep when the time between its start and its end includes any period between a Sleep event and the next wake. `power.py` computes this; 26 of the 540 runs overlap sleep, and the three sessions with a failed server are among them.
+- The first results stay as they are: all 540 records, their scores and the tables built on them. RESULTS.md adds the outcomes of the runs during which the machine did not sleep.
+- The 26 runs that overlapped sleep are run a second time with the machine awake, under the run protocol above and with the same model, Claude Code version and server versions. Their records and scores go to `rerun_awake/` and are reported beside the first runs, never in place of them. The questions and answers were public by the time of the second runs, so RESULTS.md also reports whether a second web run opened this repository.
+- From now on `run.py` keeps the machine from idle sleep while it runs (`caffeinate` on macOS) and compares wall-clock time with the monotonic clock for every run. A run during which the machine slept for more than 5 seconds is not recorded and is run again, in the same way as a run stopped by the usage limit.
