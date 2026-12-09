@@ -1,0 +1,91 @@
+2026-12-09 04:13:17 +0500	Sleep	Clamshell Sleep	battery
+2026-12-09 04:13:38 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 04:13:45 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 04:13:51 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty bluetooth-pcie	battery
+2026-12-09 04:13:58 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 04:18:38 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 04:18:46 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 04:23:11 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 04:23:19 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 04:40:45 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 04:40:47 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 04:56:18 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 04:56:20 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 05:13:11 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 05:13:18 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 05:30:27 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 05:30:29 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 05:45:54 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 05:45:56 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 06:02:40 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 06:02:42 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 06:12:18 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 06:12:23 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 06:14:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 06:14:18 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 06:29:33 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 06:29:35 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 06:47:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 06:47:14 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 07:04:25 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 07:04:27 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 07:15:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 07:15:24 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 07:33:21 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 07:33:23 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 07:50:06 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 07:50:09 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 08:07:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 08:07:14 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 08:16:12 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 08:16:18 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 08:16:27 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 08:16:44 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 08:33:15 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 08:33:17 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 08:48:23 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 08:48:33 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 08:48:37 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 08:48:45 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 09:04:46 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 09:04:48 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 09:12:04 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 09:12:09 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 09:12:19 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 09:12:24 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 09:17:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 09:17:20 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 09:23:02 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 09:23:10 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 09:40:36 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 09:40:38 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 09:55:43 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 09:56:04 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 10:12:07 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 10:12:09 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 10:12:13 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 10:12:21 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 10:18:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 10:18:18 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 10:34:02 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 10:34:04 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 10:51:39 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 10:51:41 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 11:06:58 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 11:07:00 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 11:19:12 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/Maintenance	battery
+2026-12-09 11:19:18 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 11:36:22 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 11:36:24 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 11:51:53 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 11:51:55 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 12:08:16 +0500	DarkWake	NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/SleepService	battery
+2026-12-09 12:08:18 +0500	Sleep	Sleep Service Back to Sleep	battery
+2026-12-09 12:08:30 +0500	Wake	smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/HID Activity	battery
+2026-12-09 12:27:13 +0500	Sleep	Clamshell Sleep	battery
+2026-12-09 12:27:46 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 12:27:51 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 12:28:00 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty	battery
+2026-12-09 12:28:07 +0500	Sleep	Maintenance Sleep	battery
+2026-12-09 12:30:53 +0500	DarkWake	smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty bluetooth-pcie	battery
+2026-12-09 12:31:08 +0500	Wake	UserActivity Assertion	battery
