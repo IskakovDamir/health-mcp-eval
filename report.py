@@ -33,11 +33,21 @@ from power import (
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
-CONDITIONS = [("no_tools", "No tools"), ("web", "Web search and fetch"), ("servers", "The three servers")]
+CONDITIONS = [
+    ("no_tools", "No tools"),
+    ("web", "Web search and fetch, no code execution"),
+    ("servers", "The three servers"),
+]
+PROSE = {"no_tools": "with no tools", "web": "with web search and fetch", "servers": "with the servers"}
 SOURCES = [
     ("who_europe_hfa_mdb", "WHO/Europe HFA-MDB"), ("who_mortality_database", "WHO Mortality Database"),
     ("years_of_life_lost", "Years of life lost"), ("canada_vigilance", "Canada Vigilance"), ("nci60", "NCI-60"),
 ]  # fmt: skip
+# The sources whose data are published as files to download; HFA-MDB is served by a public API.
+FILE_SOURCES = {"who_mortality_database", "years_of_life_lost", "canada_vigilance", "nci60"}
+# Keyword rules for the replies of web runs that ended without an answer (a count of words, not a reading).
+SHELL_WORD = re.compile(r"\bshell\b", re.IGNORECASE)
+NO_SHELL_WORDS = re.compile(r"\bshell\b|\b(?:unzip|unpack|process|pars)", re.IGNORECASE)
 OUTCOMES = [("correct", "Correct"), ("incorrect", "Incorrect"), ("unsupported_number", "Unsupported number"),
             ("no_answer", "No answer")]  # fmt: skip
 SEED = 20261209
@@ -80,6 +90,39 @@ def bootstrap(per_question: dict[str, dict[str, int]], sources: dict[str, str], 
         return ordered[round(0.025 * (len(ordered) - 1))], ordered[round(0.975 * (len(ordered) - 1))]
 
     return {key: interval(values) for key, values in draws.items()}
+
+
+def web_limit(questions: dict, runs: dict, scores: list[dict]) -> list[str]:
+    """What the web condition could and could not do, with the counts behind it; placed under the headline table."""
+    outcome = {s["run_id"]: s["outcome"] for s in scores}
+    web = [r for r in runs.values() if r["condition"] == "web"]
+    silent = [r for r in web if outcome[r["run_id"]] == "no_answer"]
+    on_files = sum(questions[r["question_id"]]["source"] in FILE_SOURCES for r in silent)
+    refused = [(r["run_id"], c["name"]) for r in web for c in r["tool_calls"] if c["name"] not in r["tools"]]
+    refused_runs = {run_id for run_id, _ in refused}
+    names = ", ".join(sorted({name for _, name in refused}))
+    shell = sum(bool(SHELL_WORD.search(r["final_text"] or "")) for r in silent)
+    no_shell = sum(bool(NO_SHELL_WORDS.search(r["final_text"] or "")) for r in silent)
+    return [
+        (
+            "The web condition is Claude Code with its two web tools, WebSearch and WebFetch, and without a shell or "
+            "any other way to run code. It can search and read pages, and it has no means to unzip a file or to "
+            f"compute on its contents. {on_files} of the {len(silent)} web runs without an answer are on the {len(FILE_SOURCES)} "
+            "sources whose data are published as files to download (the WHO Mortality Database, the years of life "
+            f"lost computed from it, Canada Vigilance and NCI-60). In {len(refused_runs)} web runs the agent called "
+            f"a tool that its session did not have ({names}), and each of the {len(refused)} calls failed. "
+            f'{shell} of the {len(silent)} replies without an answer contain the word "shell", and {no_shell} contain '
+            '"shell" or a word that begins with "unzip", "unpack", "process" or "pars". These two figures are keyword '
+            "counts over the reply texts, and the replies were not classified one by one."
+        ),
+        "",
+        (
+            "The evaluation has no condition with code execution, so it cannot say how an agent that downloads and "
+            "processes the files itself would compare with the servers. Web access with code execution is the "
+            "natural next comparison."
+        ),
+        "",
+    ]
 
 
 def correct_per_question(scores: list[dict]) -> dict[str, dict[str, int]]:
@@ -196,7 +239,7 @@ def sleep_section(runs: dict, scores: list[dict], slept: set[str], power_log: Pa
         "",
         (
             f"{len(slept)} of the {len(scores)} runs overlapped a period of sleep: "
-            + ", ".join(f"{by_cond[key]} {label.lower()}" for key, label in CONDITIONS)
+            + ", ".join(f"{by_cond[key]} {PROSE[key]}" for key, _ in CONDITIONS)
             + ". In the web runs that overlapped sleep, "
             f"{error_share([r for r in web if r['run_id'] in slept])} tool results were errors, against "
             f"{error_share([r for r in web if r['run_id'] not in slept])} in the other web runs. The table gives the "
@@ -315,6 +358,7 @@ def main() -> None:
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     lines += [
         "",
+        *web_limit(questions, runs, scores),
         (
             "No condition produced an unsupported number: no run gave a value for any of the "
             f"{n_nodata} questions whose answer is that the data do not exist."
@@ -458,8 +502,8 @@ def main() -> None:
             "of invented values in every condition, and the result says nothing about prompts without that option."
         ),
         (
-            "- The web condition can search and read pages but has no shell, so it cannot download and process the "
-            "raw files. An agent with a shell and enough time could compute some of these answers itself."
+            "- No condition had code execution. The note under the first table gives what the web condition could "
+            "not do for that reason, and a condition with web access and a shell is the natural next comparison."
         ),
         (
             "- The questions were drawn from the same sources the servers read, and the servers and the questions "
