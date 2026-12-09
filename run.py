@@ -4,8 +4,8 @@
 """Put every question to Claude Code in headless mode under each condition (DESIGN.md, Run protocol).
 
 Usage:
-  uv run evaluation/run.py --questions evaluation/questions.jsonl --out evaluation/runs [--reps 3] [--jobs 2]
-  uv run evaluation/run.py --questions evaluation/practice.jsonl --out <folder> --reps 1   (pilot)
+  uv run run.py --questions questions.jsonl --out runs [--reps 3] [--jobs 2]
+  uv run run.py --questions practice.jsonl --out <folder> --reps 1   (pilot)
 
 Each run is one fresh `claude -p` session started with a clean environment (only HOME, PATH, USER and LANG, so no
 variable of the calling session changes the model's effort or context), no settings sources (so no CLAUDE.md,

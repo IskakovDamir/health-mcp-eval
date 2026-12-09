@@ -4,7 +4,7 @@
 # ///
 """Check the ground-truth correlation code against CellMiner's own Pattern comparison output.
 
-Usage: uv run evaluation/check_nci60_against_cellminer.py <folder with the NSC_PatternComparison.xls files>
+Usage: uv run check_nci60_against_cellminer.py <folder with the NSC_PatternComparison.xls files>
 
 The folder holds CellMiner's reply to the Pattern comparison request of 2026-12-08 (reference 860121730) for NSC
 609699, 125973 and 119875, kept outside git. The script recomputes, with the code in truth/nci60.py, the Pearson

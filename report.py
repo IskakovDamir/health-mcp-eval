@@ -3,7 +3,7 @@
 # ///
 """Write RESULTS.md from questions.jsonl, runs/*.json and runs/scores.json.
 
-Usage: uv run evaluation/report.py [--check]
+Usage: uv run report.py [--check]
 
 Every number in RESULTS.md is computed here from the stored records, so the text cannot drift from the runs; with
 --check the script fails if RESULTS.md differs from a fresh render.
