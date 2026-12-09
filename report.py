@@ -65,16 +65,19 @@ def pct(n: int, d: int) -> str:
     return f"{100 * n / d:.1f} %" if d else "n/a"
 
 
-def bootstrap(per_question: dict[str, dict[str, int]], sources: dict[str, str], reps: int) -> dict[str, tuple]:
-    """95 % intervals for the share of correct runs, resampling questions within each source.
+def bootstrap(
+    per_question: dict[str, dict[str, int]], sources: dict[str, str], reps: int, stratified: bool
+) -> dict[str, tuple]:
+    """95 % intervals for the share of correct runs, resampling questions.
 
-    The three runs of a question are not independent, so the question is the unit that is resampled; the number of
-    questions per source was fixed by the design, so each source is resampled on its own.
+    The three runs of a question are not independent, so the question is the unit that is resampled. The stratified
+    form resamples within each source, since the design fixed the number of questions per source; the other form
+    resamples the whole set, so the mix of sources varies as well.
     """
     rng = random.Random(SEED)
     by_source: dict[str, list[str]] = defaultdict(list)
     for q, src in sorted(sources.items()):
-        by_source[src].append(q)
+        by_source[src if stratified else "all"].append(q)
     keys = [key for key, _ in CONDITIONS]
     draws: dict[str, list[float]] = {key: [] for key in [*keys, "servers_minus_web"]}
     total = reps * len(sources)
@@ -135,9 +138,11 @@ def correct_per_question(scores: list[dict]) -> dict[str, dict[str, int]]:
 def question_level(questions: dict, scores: list[dict], reps: int) -> list[str]:
     per_q = correct_per_question(scores)
     n_q = len(questions)
-    ci = bootstrap(per_q, {q: questions[q]["source"] for q in questions}, reps)
+    sources = {q: questions[q]["source"] for q in questions}
+    within = bootstrap(per_q, sources, reps, stratified=True)
+    whole = bootstrap(per_q, sources, reps, stratified=False)
 
-    def span(key: str) -> str:
+    def span(ci: dict[str, tuple], key: str) -> str:
         low, high = ci[key]
         return f"{100 * low:.1f} % to {100 * high:.1f} %"
 
@@ -146,24 +151,35 @@ def question_level(questions: dict, scores: list[dict], reps: int) -> list[str]:
         "",
         (
             "The three runs of a question are not independent, so the table also counts questions: those answered "
-            f"correctly in all {reps} runs, in some of them, and in none. The interval is the 95 % range of the share "
-            f"of correct runs over {BOOTSTRAP_DRAWS:,} bootstrap resamples of the questions within each source (seed "
-            f"{SEED})."
+            f"correctly in all {reps} runs, in some of them, and in none. Each interval is the 95 % range of the share "
+            f"of correct runs over {BOOTSTRAP_DRAWS:,} bootstrap resamples of the questions (seed {SEED}). The first "
+            "resamples the questions within each source, which keeps the number of questions per source that the "
+            f"design fixed. The second resamples the {n_q} questions as one set, so the mix of sources varies too; it "
+            "is wider where the results differ between sources, as they do most with web search and fetch."
         ),
         "",
-        f"| Condition | Correct in all {reps} runs | Correct in some runs | Correct in no run | 95 % interval |",
-        "|---|---|---|---|---|",
+        (
+            f"| Condition | Correct in all {reps} runs | Correct in some runs | Correct in no run "
+            "| 95 % interval, within each source | 95 % interval, whole set |"
+        ),
+        "|---|---|---|---|---|---|",
     ]
     for key, label in CONDITIONS:
         every = sum(per_q[q][key] == reps for q in questions)
         none = sum(per_q[q][key] == 0 for q in questions)
-        lines.append(f"| {label} | {every} of {n_q} | {n_q - every - none} | {none} | {span(key)} |")
-    low, high = ci["servers_minus_web"]
+        lines.append(
+            f"| {label} | {every} of {n_q} | {n_q - every - none} | {none} | {span(within, key)} | {span(whole, key)} |"
+        )
     lines += [
         "",
         (
-            "Over the same resamples, the share of correct runs with the servers exceeds the share with web search "
-            f"and fetch by {100 * low:.1f} to {100 * high:.1f} percentage points."
+            "The share of correct runs with the servers exceeds the share with web search and fetch by "
+            + " and by ".join(
+                f"{100 * ci['servers_minus_web'][0]:.1f} to {100 * ci['servers_minus_web'][1]:.1f} percentage points "
+                f"when the questions are resampled {how}"
+                for ci, how in ((within, "within each source"), (whole, "from the whole set"))
+            )
+            + "."
         ),
         "",
     ]
@@ -364,7 +380,6 @@ def main() -> None:
             f"{n_nodata} questions whose answer is that the data do not exist."
         ),
         "",
-        *question_level(questions, scores, reps),
         "## Correct answers by source",
         "",
         "| Source | Questions | " + " | ".join(label for _, label in CONDITIONS) + " |",
@@ -380,6 +395,7 @@ def main() -> None:
         lines.append(f"| {slabel} | {nq} | " + " | ".join(cells) + " |")
     lines += [
         "",
+        *question_level(questions, scores, reps),
         "## Questions with data and without data",
         "",
         "| Condition | Correct, questions with data | Correct, questions without data |",
