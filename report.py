@@ -1038,8 +1038,8 @@ def main() -> None:
             "afterwards, on 2026-12-09: Health Canada's search counts a report when the name of a suspect product "
             "equals the product name of an ingredient record with the chosen ingredient name. The extract holds what "
             f"that rule needs, and the rule gives the search's count for each of the {n_ingredient} active "
-            "ingredients of the question set (checks.md, note of 2026-12-09). The corrected rule is being prepared "
-            "for canada-vigilance-mcp 0.1.4, which is not released. The scores stay as they are."
+            "ingredients of the question set (checks.md, note of 2026-12-09). The corrected rule was released "
+            "in canada-vigilance-mcp 0.1.4 on 2026-12-09, after the run. The scores stay as they are."
         ),
         (
             f"- With the servers, {len(failed_start)} sessions started with at least one server that failed to "
