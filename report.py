@@ -934,7 +934,8 @@ def main() -> None:
             "[DESIGN.md](DESIGN.md) before the first run. The section on validation below says which stored answers "
             "were compared with a tool of the data owner and which rest on the author's code alone. The first table "
             "is the result as first published. The notes and the further tables were added or reworded on 2026-12-09 "
-            "after an independent methods review (DESIGN.md, amendment after the review)."
+            "after a methods review by an AI model (Claude) run as a separate reviewer (DESIGN.md, amendment after "
+            "the review)."
         ),
         "",
         (
