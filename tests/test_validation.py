@@ -30,6 +30,7 @@ def test_statuses_agree_with_the_question_records() -> None:
 
 
 def test_the_answers_tied_to_health_canadas_search_are_the_rows_of_checks_md() -> None:
-    table = set(re.findall(r"^\| (cv-\d\d) \|", (ROOT / "checks.md").read_text(), re.MULTILINE))
+    before_the_run = (ROOT / "checks.md").read_text().split("## Notes added on")[0]
+    table = set(re.findall(r"^\| (cv-\d\d) \|", before_the_run, re.MULTILINE))
     tied = {qid for qid, status in STATUS.items() if status in ("matched_in_owner_tool", "entered_from_owner_tool")}
     assert tied == table
