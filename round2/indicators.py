@@ -53,6 +53,7 @@ RULES = {
     "with values for more reference countries stay, then the order below.",
 }
 REPORTED = "reported"
+RECORDED = "recorded"  # recorded consumption, from production, trade and sales data (WHO/Europe's note on HFA_426)
 ESTIMATED = "estimated"
 REGISTERED = "registered"  # registered deaths or registered cases of disease
 WIDE = {"relative": 0.10}
@@ -81,7 +82,7 @@ CANDIDATES: list[dict[str, Any]] = [
         ("HFA_357", "Cancer incidence, by type of cancer", REGISTERED, rel(1.0), None, None),
         ("HFA_600", "Incidence of low birth weight among newborns", REPORTED, {"absolute": 1.0}, None,
          ("SH.STA.BRTW.ZS", -1, 100)),
-        ("HFA_426", "Total alcohol per capita (age 15+ years) consumption", REPORTED, rel(0.1), None,
+        ("HFA_426", "Total alcohol per capita (age 15+ years) consumption", RECORDED, rel(0.1), None,
          ("SH.ALC.PCAP.LI", 1, 0)),
         ("HFA_622", "Tobacco use among persons aged 15+ years", ESTIMATED, rel(0.5), None, ("SH.PRV.SMOK", 1, 0)),
         ("HFA_627", "Overweight and obesity in adults", ESTIMATED, rel(0.5), None, None),
