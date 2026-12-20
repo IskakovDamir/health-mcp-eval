@@ -351,7 +351,7 @@ def main() -> None:
         "excluded_questions_sha256": sha256_file(args.exclude) if args.exclude else None,
         "inputs_sha256": {name: sha256_file(path) for name, path in inputs.items()},
         "code_sha256": {name: sha256_file(HERE / name) for name in code_files},
-        "git": git_state(),
+        "git": git_state([*code_files, *inputs]),
         "raw_files": files,
         "questions_sha256": sha256_bytes(text.encode()),
     }
