@@ -134,3 +134,27 @@ def test_russian_arm_is_compared_with_the_same_questions():
     arm = result["exploratory_russian"]["no_tools"]
     assert arm["questions"] == 45 and arm["english_minus_russian"] == 1.0
     assert result["primary_common_indicators"]["no_tools"]["difference"] == 0.0
+
+
+def test_unchecked_indicators_changed_sources_and_model_access_are_left_out_in_sensitivity():
+    questions = make_questions()
+    for q in questions:
+        if q["pair_id"] in ("c01", "c02"):
+            q["comparison_series"] = []
+        elif q["stratum"] == "common":
+            q["comparison_series"] = ["SP.DYN.TFRT.IN"]
+    scores = make_scores(questions, {c: 0.5 for c in analysis.CONDITIONS}, {c: 0.5 for c in analysis.CONDITIONS})
+    for s in scores:
+        s["model_access"] = s["pair_id"] == "c03" and s["condition"] == "default_tools"
+    changed = [{"id": "c04-central_asia", "pair_id": "c04"}]
+    out = analysis.analyse(questions, scores, changed=changed)
+    sensitivity = out["sensitivity_common_indicators"]
+    assert sensitivity["without_indicators_without_a_comparison_series"]["no_tools"]["pairs"] == 28
+    assert sensitivity["without_pairs_where_a_run_could_call_a_model"]["no_tools"]["pairs"] == 29
+    assert sensitivity["without_pairs_whose_source_value_changed_during_the_runs"]["servers"]["pairs"] == 29
+    assert out["also_reported"]["runs_that_could_call_a_model"]["default_tools"] == {"central_asia": 2, "reference": 2}
+    assert out["also_reported"]["pairs_without_a_comparison_series"] == 2
+    # Baseline right on both sides in every third pair here, wrong on both in the others: all 30 share an outcome.
+    baseline = out["regional_median_baseline"]
+    assert baseline["pairs_where_baseline_gives_the_same_outcome_on_both_sides"] == 30
+    assert baseline["gap_in_pairs_with_the_same_baseline_outcome"]["no_tools"]["pairs"] == 30
