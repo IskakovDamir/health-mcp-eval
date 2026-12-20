@@ -49,3 +49,33 @@ def test_lookup_questions():
     assert "в Таджикистане в 2019 году среди женщин?" in ru
     for text in (en, ru):
         assert "–" not in text and "—" not in text
+
+
+def test_the_total_fertility_rate_carries_the_standard_russian_term():
+    item = {"code": "HFA_25", "title": "Total fertility rate", "unit": "births per woman", "by_sex": False}
+    names = {"indicators": {"HFA_25": {"name": "Общий коэффициент фертильности", "unit": "детей на одну женщину",
+                                       "gloss": wording.RU_GLOSSES["HFA_25"]}}}  # fmt: skip
+    ru = wording.common_question_ru(item, names, "KAZ", 2015)
+    assert "«Общий коэффициент фертильности» (суммарный коэффициент рождаемости, то есть среднее число детей" in ru
+    assert ru.count("Единица измерения: детей на одну женщину.") == 1 and "укажите наиболее близкое" in ru
+
+
+def test_english_repairs():
+    obesity = {"code": "HFA_630", "unit": "%", "by_sex": True,
+               "title": "Age-standardized prevalence of obesity (defined as BMI = 30 kg/m2) in people aged 18 years"}  # fmt: skip
+    en = wording.common_question(obesity, "Netherlands", 2010)
+    assert "(defined as BMI ≥ 30 kg/m2)" in en and "for the Netherlands, both sexes together, in 2010" in en
+    assert "registered in the United Kingdom in 2019" in wording.lookup_question("I21", "United Kingdom", 2019, 1, None)
+    with pytest.raises(ValueError):
+        wording.title_in_question({**obesity, "title": "Obesity, changed title"})
+
+
+def test_stored_russian_labels_carry_their_repairs():
+    import json
+    from pathlib import Path
+
+    names = json.loads((Path(__file__).resolve().parents[1] / "names_ru.json").read_text())["indicators"]
+    assert (
+        names["HFA_25"]["unit"] == "детей на одну женщину" and names["HFA_25"]["gloss"] == wording.RU_GLOSSES["HFA_25"]
+    )
+    assert len(names["HFA_25"]["corrections"]) == 2
