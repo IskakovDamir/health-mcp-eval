@@ -1,0 +1,13 @@
+[Unit]
+Description=Network rules for the session containers of evaluation round 2
+DefaultDependencies=no
+Before=network-pre.target containerd.service buildkit.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /usr/local/lib/round2/r2guard.nft
+
+[Install]
+WantedBy=multi-user.target

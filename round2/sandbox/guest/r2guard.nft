@@ -1,0 +1,54 @@
+#!/usr/sbin/nft -f
+# Network rules of the virtual machine for evaluation round 2. Loaded at every boot by r2guard.service.
+#
+# eth0 is the only way out of the machine (Lima's user-mode network, 192.168.5.0/24). Whatever arrives from any
+# other interface comes from a container. Containers reach public IPv4 addresses and nothing else: no private range,
+# no Lima gateway, no service of the machine itself, no other container, no IPv6.
+
+table inet r2guard
+delete table inet r2guard
+table inet r2guard {
+  set private4 {
+    type ipv4_addr
+    flags interval
+    elements = {
+      0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12,
+      192.0.0.0/24, 192.168.0.0/16, 198.18.0.0/15, 224.0.0.0/4, 240.0.0.0/4
+    }
+  }
+
+  # Traffic that passes through the machine: containers of every bridge, BuildKit included.
+  chain forward {
+    type filter hook forward priority -10; policy accept;
+    iifname "eth0" ct state established,related accept
+    iifname "eth0" counter drop
+    meta nfproto ipv6 counter drop
+    ip daddr @private4 counter reject with icmp type admin-prohibited
+  }
+
+  # Containers have no business with the machine itself (its DNS stub, SSH, the bridge address).
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iifname { "lo", "eth0" } accept
+    counter drop
+  }
+
+  # A second layer, in case something runs outside a container: the machine talks to the internet, to itself, to
+  # Lima's gateway (DNS and SSH) and to its own bridges, and to no other private address.
+  chain output {
+    type filter hook output priority -10; policy accept;
+    oifname != "eth0" accept
+    ip daddr 192.168.5.0/24 accept
+    ip daddr @private4 counter reject with icmp type admin-prohibited
+  }
+}
+
+# Two containers on one bridge talk below the IP layer, so they are kept apart here.
+table bridge r2guard
+delete table bridge r2guard
+table bridge r2guard {
+  chain forward {
+    type filter hook forward priority -10; policy accept;
+    counter drop
+  }
+}

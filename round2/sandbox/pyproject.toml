@@ -1,0 +1,23 @@
+[project]
+name = "round2-sandbox"
+version = "0"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["vm: needs the running virtual machine; deselected unless asked for with -m vm"]
+addopts = "-m 'not vm' -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-include = ["guest/round2ctl"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

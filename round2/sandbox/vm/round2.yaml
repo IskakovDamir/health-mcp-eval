@@ -1,0 +1,44 @@
+# Lima instance for evaluation round 2. Read by vm/vm.sh; see README.md for the reasons.
+minimumLimaVersion: 2.3.0
+vmType: vz
+arch: aarch64
+cpus: 4
+memory: 5GiB
+disk: 30GiB
+
+# Ubuntu 24.04 server image, pinned by release and digest. No fallback: a moved image must be a decision.
+images:
+- location: "https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img"
+  arch: aarch64
+  digest: "sha256:50e24e1fb79e89116e939d90aa7738f7af48c442fa1bc2510131e0b39c50348e"
+
+# No folder of the Mac is mounted.
+mounts: []
+
+# Neutral name, so that the Mac user's name does not end up in the machine.
+user:
+  name: evaluser
+  comment: evaluser
+  home: /home/evaluser
+timezone: "UTC"
+
+# The loopback services of the Mac stay out of reach. The LAN address of the Mac is blocked by guest/r2guard.nft.
+networkOpts:
+  hostLoopback: false
+propagateProxyEnv: false
+ssh:
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+
+# No port of the machine is opened on the Mac.
+portForwards:
+- guestIP: "0.0.0.0"
+  guestIPMustBeZero: false
+  guestPortRange: [1, 65535]
+  proto: any
+  ignore: true
+
+# Root-owned containerd with nerdctl and BuildKit. Memory limits and out-of-memory counts come from cgroup v2.
+containerd:
+  system: true
+  user: false
