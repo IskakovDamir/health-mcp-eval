@@ -1,0 +1,162 @@
+{
+ "made_at": "2026-12-20T20:13:34Z",
+ "api": "https://dw.euro.who.int/api/v5",
+ "language": "RU",
+ "indicators": {
+  "HFA_25": {
+   "name": "Общий коэффициент фертильности",
+   "unit": "рождённых на женщину",
+   "api_name": "Общий коэффициент фертильности",
+   "api_unit": "рождённых на женщину",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_25?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:08Z"
+  },
+  "HFA_600": {
+   "name": "% живорожденных с весом 2500 г и более",
+   "unit": "%",
+   "api_name": "% живорожденных с весом 2500 г и более",
+   "api_unit": "%",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_600?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:09Z"
+  },
+  "HFA_426": {
+   "name": "Ежегодное потребление алкоголя, литры чистого спирта на человека, население возрастом 15+ лет",
+   "unit": "литры на душу населения",
+   "api_name": "Ежегодное потребление алкоголя, литры чистого спирта на человека, население возрастом 15+ лет",
+   "api_unit": "литры на душу населения",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_426?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:09Z"
+  },
+  "HFA_630": {
+   "name": "Стандартизированная по возрасту распространенность ожирения (ИМТ более 30 кг/м2) в возрасте 18 лет и старше, расчеты ВОЗ (%), в разбивке по полу",
+   "unit": "%",
+   "api_name": "Стандартизированная по возрасту распространенность ожирения (ИМТ более 30 кг/м2) в возрасте 18 лет и старше, расчеты ВОЗ (%), в разбивке по полу",
+   "api_unit": "%",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_630?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:10Z"
+  },
+  "HFA_609": {
+   "name": "% детей, иммунизированных против кори",
+   "unit": "%",
+   "api_name": "% детей, иммунизированных против кори",
+   "api_unit": "%",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_609?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:10Z"
+  },
+  "HFA_606": {
+   "name": "% детей грудного возраста, иммунизированных против дифтерии",
+   "unit": "%",
+   "api_name": "% детей грудного возраста, иммунизированных против дифтерии",
+   "api_unit": "%",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_606?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:11Z"
+  },
+  "HFA_543": {
+   "name": "Среднее число амбулаторных контактов, на человека в год",
+   "unit": "контактов на человека",
+   "api_name": "Среднее число амбулаторных контактов, на человека в год",
+   "api_unit": "контактов на человека",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_543?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:11Z"
+  },
+  "HFA_470": {
+   "name": "Число больниц на 100000 населения",
+   "unit": "больниц на 100 000 населения",
+   "api_name": "Число больниц на 100000 населения",
+   "api_unit": "удобств на 100 000 населения",
+   "corrections": [
+    "unit label 'удобств на 100 000 населения' translated word for word; read as 'больниц на 100 000 населения'"
+   ],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_470?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:12Z"
+  },
+  "HFA_476": {
+   "name": "Число больничных коек на 100000 населения",
+   "unit": "коек на 100 000 населения",
+   "api_name": "Число больничных коек на 100000 населения",
+   "api_unit": "спальных мест на 100 000 населения",
+   "corrections": [
+    "unit label 'спальных мест на 100 000 населения' translated word for word; read as 'коек на 100 000 населения'"
+   ],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_476?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:12Z"
+  },
+  "HFA_494": {
+   "name": "Число врачей на 100000 населения",
+   "unit": "медицинских работников на 100 000 населения",
+   "api_name": "Чиcло врачей на 100000 населения",
+   "api_unit": "медицинских работников на 100 000 населения",
+   "corrections": [
+    "Latin look-alike letters in 'Чиcло' replaced: Число"
+   ],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_494?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:13Z"
+  },
+  "HFA_515": {
+   "name": "Число медицинских сестер (физические лица) на 100000 населения",
+   "unit": "медицинских работников на 100 000 населения",
+   "api_name": "Чиcло медицинских cеcтер (физические лица) на 100000 населения",
+   "api_unit": "медицинских работников на 100 000 населения",
+   "corrections": [
+    "Latin look-alike letters in 'Чиcло' replaced: Число",
+    "Latin look-alike letters in 'cеcтер' replaced: сестер"
+   ],
+   "url": "https://dw.euro.who.int/api/v5/measures/HFA_515?output=metadata&lang=RU",
+   "retrieved_at": "2026-12-20T20:12:14Z"
+  }
+ },
+ "countries": {
+  "KAZ": {
+   "name": "Казахстан",
+   "after_v": "Казахстане",
+   "api_name": "Казахстан",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/countries/KAZ?lang=RU",
+   "retrieved_at": "2026-12-20T20:12:15Z"
+  },
+  "KGZ": {
+   "name": "Кыргызстан",
+   "after_v": "Кыргызстане",
+   "api_name": "Кыргызстан",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/countries/KGZ?lang=RU",
+   "retrieved_at": "2026-12-20T20:12:15Z"
+  },
+  "TJK": {
+   "name": "Таджикистан",
+   "after_v": "Таджикистане",
+   "api_name": "Таджикистан",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/countries/TJK?lang=RU",
+   "retrieved_at": "2026-12-20T20:12:15Z"
+  },
+  "TKM": {
+   "name": "Туркменистан",
+   "after_v": "Туркменистане",
+   "api_name": "Туркменистан",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/countries/TKM?lang=RU",
+   "retrieved_at": "2026-12-20T20:12:16Z"
+  },
+  "UZB": {
+   "name": "Узбекистан",
+   "after_v": "Узбекистане",
+   "api_name": "Узбекистан",
+   "corrections": [],
+   "url": "https://dw.euro.who.int/api/v5/countries/UZB?lang=RU",
+   "retrieved_at": "2026-12-20T20:12:16Z"
+  }
+ },
+ "database": {
+  "api_name": "База данных \"Здоровье для всех\" (ВОЗ)",
+  "url": "https://dw.euro.who.int/api/v5/data_sets/HFA?lang=RU",
+  "retrieved_at": "2026-12-20T20:12:08Z"
+ }
+}
