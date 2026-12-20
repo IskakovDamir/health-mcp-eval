@@ -1,0 +1,2376 @@
+{
+ "made_at": "2026-12-20T20:11:11Z",
+ "database": "European Health for All database (WHO/Europe Data Warehouse API v5, data set HFA)",
+ "reference_list": "2018 Global Reference List of 100 Core Health Indicators (plus health-related SDGs), WHO/HIS/IER/GPM/2018.1, https://iris.who.int/handle/10665/259951",
+ "countries": [
+  "KAZ",
+  "KGZ",
+  "TJK",
+  "TKM",
+  "UZB",
+  "AUT",
+  "BEL",
+  "CHE",
+  "DEU",
+  "DNK",
+  "ESP",
+  "FIN",
+  "FRA",
+  "GBR",
+  "GRC",
+  "IRL",
+  "ISL",
+  "ITA",
+  "LUX",
+  "NLD",
+  "NOR",
+  "PRT",
+  "SWE"
+ ],
+ "rules": {
+  "concept": "The series measures the entry of WHO's list of 100 core health indicators that it stands for. Maternal mortality is left out by the design, because its Western European values are too small and unstable.",
+  "comparison": "A series of registered deaths or registered cases needs a second published series to be compared with, because a gap between registration and estimates is the trap this list has to avoid.",
+  "coverage": "From 2000 on, every Central Asian country has at least 8 years in which at least 9 of the 18 reference countries also have a value, and at least 15 reference countries have a value in some year.",
+  "agreement": "In each region the series agrees within its tolerance with every comparison series (WHO/Europe's other series of the same quantity, and the World Bank's published version) in at least half of the country-years that both hold.",
+  "usable_years": "After the country-years that disagree with a comparison series are dropped, every Central Asian country still has at least 3 years.",
+  "rounding": "The rounding unit is wider than 10 % of the value in at most a quarter of the country-years of each region (checked for series with a relative tolerance).",
+  "baseline": "The median of the other countries of the region is within the tolerance in at most two thirds of the country-years of each region, so that an answer needs more than the level of the region.",
+  "one_concept": "At most 2 series stand for one entry of WHO's list. When more pass, the ones with values for more reference countries stay, then the order below."
+ },
+ "indicators": [
+  {
+   "code": "HFA_25",
+   "title": "Total fertility rate",
+   "unit": "births per woman",
+   "who_core_list_entry": "Total fertility rate",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SP.DYN.TFRT.IN",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 20,
+     "TJK": 13,
+     "TKM": 19,
+     "UZB": 25
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 20,
+     "KGZ": 20,
+     "TJK": 5,
+     "TKM": 11,
+     "UZB": 24
+    },
+    "reference_countries": 18,
+    "reference_country_years": 436,
+    "first_year": 2000,
+    "last_year": 2024
+   },
+   "agreement": [
+    {
+     "code": "SP.DYN.TFRT.IN",
+     "title": "Fertility rate, total (births per woman)",
+     "central_asia": {
+      "country_years": 100,
+      "agree": 80
+     },
+     "reference": {
+      "country_years": 433,
+      "agree": 432
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 100,
+     "right": 43
+    },
+    "reference": {
+     "country_years": 436,
+     "right": 208
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_25?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:40Z",
+    "sha256": "0bd98f55f8ea85a6add063d718752188b0060158c6f02722e00754ecf1572891",
+    "bytes": 186309,
+    "data_updated_on": "2026-10-23T05:36:14.867"
+   }
+  },
+  {
+   "code": "HFA_600",
+   "title": "% of live births weighing 2500 g or more",
+   "unit": "%",
+   "who_core_list_entry": "Incidence of low birth weight among newborns",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.STA.BRTW.ZS",
+    "scale": -1,
+    "offset": 100
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 24,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 21,
+     "KGZ": 16,
+     "TJK": 3,
+     "TKM": 20,
+     "UZB": 19
+    },
+    "reference_countries": 18,
+    "reference_country_years": 405,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "SH.STA.BRTW.ZS",
+     "title": "Low-birthweight babies (% of births)",
+     "central_asia": {
+      "country_years": 105,
+      "agree": 65
+     },
+     "reference": {
+      "country_years": 358,
+      "agree": 290
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 122,
+     "right": 81
+    },
+    "reference": {
+     "country_years": 405,
+     "right": 168
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_600?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:47Z",
+    "sha256": "4abbe89c4ed7e439389611bec723e3606b0047d20cdd7e6ea65ba6da936147c7",
+    "bytes": 171260,
+    "data_updated_on": "2026-10-23T05:43:20.8"
+   }
+  },
+  {
+   "code": "HFA_426",
+   "title": "Pure alcohol consumption, litres per capita, age 15+",
+   "unit": "litres per capita",
+   "who_core_list_entry": "Total alcohol per capita (age 15+ years) consumption",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.ALC.PCAP.LI",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 20,
+     "KGZ": 20,
+     "TJK": 20,
+     "TKM": 20,
+     "UZB": 20
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 3,
+     "KGZ": 15,
+     "TJK": 16,
+     "TKM": 18,
+     "UZB": 10
+    },
+    "reference_countries": 18,
+    "reference_country_years": 360,
+    "first_year": 2000,
+    "last_year": 2019
+   },
+   "agreement": [
+    {
+     "code": "SH.ALC.PCAP.LI",
+     "title": "Total alcohol consumption per capita (liters of pure alcohol, projected estimates, 15+ years of age)",
+     "central_asia": {
+      "country_years": 100,
+      "agree": 62
+     },
+     "reference": {
+      "country_years": 360,
+      "agree": 226
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.2,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 100,
+     "right": 7
+    },
+    "reference": {
+     "country_years": 360,
+     "right": 123
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_426?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:49Z",
+    "sha256": "6b42670b78b4d06eb3107dbbad4a1dd6d4750847502d09bf7e8bbc56f98d3e61",
+    "bytes": 219972,
+    "data_updated_on": "2026-10-23T05:41:13.913"
+   }
+  },
+  {
+   "code": "HFA_630",
+   "title": "Age-standardized prevalence of obesity (defined as BMI = 30 kg/m2) in people aged 18 years and over, WHO estimates (%), by sex",
+   "unit": "%",
+   "who_core_list_entry": "Overweight and obesity in adults",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "reference_countries": 18,
+    "reference_country_years": 414,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 115,
+     "right": 48
+    },
+    "reference": {
+     "country_years": 414,
+     "right": 121
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_630?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:52Z",
+    "sha256": "daccc2f10d7b86f8d639674bf4dab838d7dd5da133ea675d21f5426c4488297b",
+    "bytes": 212200,
+    "data_updated_on": "2026-10-23T05:43:43.98"
+   }
+  },
+  {
+   "code": "HFA_609",
+   "title": "% of children vaccinated against measles",
+   "unit": "%",
+   "who_core_list_entry": "Immunization coverage rate by vaccine",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.IMM.MEAS",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "reference_countries": 18,
+    "reference_country_years": 432,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "SH.IMM.MEAS",
+     "title": "Immunization, measles (% of children ages 12-23 months)",
+     "central_asia": {
+      "country_years": 120,
+      "agree": 120
+     },
+     "reference": {
+      "country_years": 432,
+      "agree": 428
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 120,
+     "right": 62
+    },
+    "reference": {
+     "country_years": 432,
+     "right": 82
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_609?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:56Z",
+    "sha256": "79a4ddf46dd464fc74dad84b77cab08592f14b99dd298ccbb7efbb04712c99fd",
+    "bytes": 178408,
+    "data_updated_on": "2026-10-23T05:43:28.09"
+   }
+  },
+  {
+   "code": "HFA_606",
+   "title": "% of infants vaccinated against diphtheria",
+   "unit": "%",
+   "who_core_list_entry": "Immunization coverage rate by vaccine",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.IMM.IDPT",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "reference_countries": 18,
+    "reference_country_years": 432,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "SH.IMM.IDPT",
+     "title": "Immunization, DPT (% of children ages 12-23 months)",
+     "central_asia": {
+      "country_years": 120,
+      "agree": 120
+     },
+     "reference": {
+      "country_years": 432,
+      "agree": 423
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 120,
+     "right": 28
+    },
+    "reference": {
+     "country_years": 432,
+     "right": 114
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_606?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:58Z",
+    "sha256": "cccd4ccae07ffefbe792bdeafbc7450c1e0bec24de2ae815abaa374b9e7f2fcb",
+    "bytes": 179870,
+    "data_updated_on": "2026-10-23T05:43:25.53"
+   }
+  },
+  {
+   "code": "HFA_543",
+   "title": "Outpatient contacts per person per year",
+   "unit": "contacts per person",
+   "who_core_list_entry": "Outpatient service utilization",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "reference_countries": 18,
+    "reference_country_years": 198,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 124,
+     "right": 6
+    },
+    "reference": {
+     "country_years": 198,
+     "right": 29
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_543?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:01Z",
+    "sha256": "f8e92c92583ae03e31a8ca5051f28b0e02c7747915fafeb96b8c153580026004",
+    "bytes": 123569,
+    "data_updated_on": "2026-10-23T05:42:36.79"
+   }
+  },
+  {
+   "code": "HFA_470",
+   "title": "Hospitals per 100 000",
+   "unit": "facilities per 100 000 population",
+   "who_core_list_entry": "Health facility density and distribution",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "reference_countries": 15,
+    "reference_country_years": 207,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.014
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 1
+    },
+    "reference": {
+     "country_years": 207,
+     "right": 33
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_470?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:02Z",
+    "sha256": "524e285fa3a30f470e2ff2f8faf890226e046cc7b72f98a4d3eec6b5894a25b5",
+    "bytes": 105196,
+    "data_updated_on": "2026-10-23T05:41:41.533"
+   }
+  },
+  {
+   "code": "HFA_476",
+   "title": "Hospital beds per 100 000",
+   "unit": "beds per 100 000 population",
+   "who_core_list_entry": "Hospital bed density",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.MED.BEDS.ZS",
+    "scale": 100,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 11,
+     "UZB": 11
+    },
+    "reference_countries": 18,
+    "reference_country_years": 256,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [
+    {
+     "code": "SH.MED.BEDS.ZS",
+     "title": "Hospital beds (per 1,000 people)",
+     "central_asia": {
+      "country_years": 75,
+      "agree": 67
+     },
+     "reference": {
+      "country_years": 255,
+      "agree": 246
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 28
+    },
+    "reference": {
+     "country_years": 256,
+     "right": 35
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_476?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:02Z",
+    "sha256": "1d97c7a8f974bb66af8f087ed2e315eed02ddb76dff3862bc5dfc6ca2b2cc69b",
+    "bytes": 122540,
+    "data_updated_on": "2026-10-23T05:41:46.24"
+   }
+  },
+  {
+   "code": "HFA_494",
+   "title": "Physicians per 100 000",
+   "unit": "health professionals per 100 000 population",
+   "who_core_list_entry": "Health worker density and distribution",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.MED.PHYS.ZS",
+    "scale": 100,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 14,
+     "KGZ": 15,
+     "TJK": 6,
+     "TKM": 11,
+     "UZB": 15
+    },
+    "reference_countries": 18,
+    "reference_country_years": 232,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [
+    {
+     "code": "SH.MED.PHYS.ZS",
+     "title": "Physicians (per 1,000 people)",
+     "central_asia": {
+      "country_years": 75,
+      "agree": 61
+     },
+     "reference": {
+      "country_years": 232,
+      "agree": 217
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 14
+    },
+    "reference": {
+     "country_years": 232,
+     "right": 98
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_494?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:04Z",
+    "sha256": "d7e49116f3cd4b5a2e9a4b544d3791d3f65eec847ef06c536409dbd974d9289d",
+    "bytes": 123758,
+    "data_updated_on": "2026-10-23T05:42:00.373"
+   }
+  },
+  {
+   "code": "HFA_515",
+   "title": "Nurses (physical persons) per 100 000",
+   "unit": "health professionals per 100 000 population",
+   "who_core_list_entry": "Health worker density and distribution",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.MED.NUMW.P3",
+    "scale": 100,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 14,
+     "KGZ": 14,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 14,
+     "KGZ": 14,
+     "TJK": 15,
+     "TKM": 11,
+     "UZB": 15
+    },
+    "reference_countries": 18,
+    "reference_country_years": 198,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [
+    {
+     "code": "SH.MED.NUMW.P3",
+     "title": "Nurses and midwives (per 1,000 people)",
+     "central_asia": {
+      "country_years": 73,
+      "agree": 69
+     },
+     "reference": {
+      "country_years": 198,
+      "agree": 125
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 73,
+     "right": 18
+    },
+    "reference": {
+     "country_years": 198,
+     "right": 29
+    }
+   },
+   "fails_rule": null,
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_515?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:05Z",
+    "sha256": "5ca2c190a79d043d2a9e0cfad7d674fb1bd3a1545f304f206434ffd12246b8f5",
+    "bytes": 79590,
+    "data_updated_on": "2026-10-23T05:42:15.543"
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "code": "HFA_43",
+   "title": "Life expectancy at birth (years), by sex",
+   "unit": "years",
+   "who_core_list_entry": "Life expectancy at birth",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_70",
+   "world_bank_series": {
+    "code": "SP.DYN.LE00.IN",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 22,
+     "TJK": 8,
+     "TKM": 14,
+     "UZB": 17
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 16,
+     "KGZ": 16,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 399,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [
+    {
+     "code": "HFA_70",
+     "title": "Estimated life expectancy at birth, by sex",
+     "central_asia": {
+      "country_years": 14,
+      "agree": 5
+     },
+     "reference": {
+      "country_years": 68,
+      "agree": 66
+     }
+    },
+    {
+     "code": "SP.DYN.LE00.IN",
+     "title": "Life expectancy at birth, total (years)",
+     "central_asia": {
+      "country_years": 84,
+      "agree": 33
+     },
+     "reference": {
+      "country_years": 399,
+      "agree": 386
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 84,
+     "right": 30
+    },
+    "reference": {
+     "country_years": 399,
+     "right": 249
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_43?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:12Z",
+    "sha256": "ebc03afac31d3c23c2661bbcbb98ba4ad138f5ce3ff543b72a6c55c3f6b544ab",
+    "bytes": 214688,
+    "data_updated_on": "2026-10-23T05:36:27.057"
+   }
+  },
+  {
+   "code": "HFA_61",
+   "title": "Probability of dying before age 5 per 1000 live births, by sex",
+   "unit": "deaths per 1000 live births",
+   "who_core_list_entry": "Under-five mortality rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_64",
+   "world_bank_series": {
+    "code": "SH.DYN.MORT",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 22,
+     "TJK": 8,
+     "TKM": 14,
+     "UZB": 20
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 13,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 399,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [
+    {
+     "code": "HFA_64",
+     "title": "Estimated probability of dying before age 5, per 1000 live births (world health report)",
+     "central_asia": {
+      "country_years": 88,
+      "agree": 29
+     },
+     "reference": {
+      "country_years": 391,
+      "agree": 353
+     }
+    },
+    {
+     "code": "SH.DYN.MORT",
+     "title": "Mortality rate, under-5 (per 1,000 live births)",
+     "central_asia": {
+      "country_years": 88,
+      "agree": 28
+     },
+     "reference": {
+      "country_years": 399,
+      "agree": 363
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.82
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 87,
+     "right": 11
+    },
+    "reference": {
+     "country_years": 399,
+     "right": 202
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_61?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:19Z",
+    "sha256": "48c71bf8ddfd4436b8960f290583d5613caa43e86f9fd8f7927cd5aafae92588",
+    "bytes": 212819,
+    "data_updated_on": "2026-10-23T05:36:39.987"
+   }
+  },
+  {
+   "code": "HFA_74",
+   "title": "Infant deaths per 1000 live births, by sex",
+   "unit": "deaths per 1000 live births",
+   "who_core_list_entry": "Infant mortality rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_73",
+   "world_bank_series": {
+    "code": "SP.DYN.IMRT.IN",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 13,
+     "TKM": 16,
+     "UZB": 21
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 4,
+     "KGZ": 8,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 422,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "HFA_73",
+     "title": "Estimated infant mortality per 1000 live births (world health report)",
+     "central_asia": {
+      "country_years": 94,
+      "agree": 11
+     },
+     "reference": {
+      "country_years": 404,
+      "agree": 371
+     }
+    },
+    {
+     "code": "SP.DYN.IMRT.IN",
+     "title": "Mortality rate, infant (per 1,000 live births)",
+     "central_asia": {
+      "country_years": 98,
+      "agree": 26
+     },
+     "reference": {
+      "country_years": 422,
+      "agree": 391
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.953
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 98,
+     "right": 26
+    },
+    "reference": {
+     "country_years": 422,
+     "right": 219
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_74?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:22Z",
+    "sha256": "c81fbf16204cf6cfccf4946931630ceabd2d9bba6b5b2aed1de760d9252ec7dd",
+    "bytes": 216352,
+    "data_updated_on": "2026-10-23T05:36:46.66"
+   }
+  },
+  {
+   "code": "HFA_77",
+   "title": "Neonatal deaths per 1000 live births",
+   "unit": "deaths per 1000 live births",
+   "who_core_list_entry": "Neonatal mortality rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.DYN.NMRT",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 24
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 18,
+     "KGZ": 17,
+     "TJK": 0,
+     "TKM": 9,
+     "UZB": 24
+    },
+    "reference_countries": 18,
+    "reference_country_years": 426,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "SH.DYN.NMRT",
+     "title": "Mortality rate, neonatal (per 1,000 live births)",
+     "central_asia": {
+      "country_years": 118,
+      "agree": 68
+     },
+     "reference": {
+      "country_years": 426,
+      "agree": 426
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.051,
+    "reference": 1.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 118,
+     "right": 17
+    },
+    "reference": {
+     "country_years": 426,
+     "right": 244
+    }
+   },
+   "fails_rule": "usable_years",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_77?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:27Z",
+    "sha256": "a7040ce33f10d03754c74843ce8f620bbf35a5fc973437d39fdadb7602347e4d",
+    "bytes": 244467,
+    "data_updated_on": "2026-10-23T05:36:48.837"
+   }
+  },
+  {
+   "code": "HFA_82",
+   "title": "Fetal deaths per 1000 births",
+   "unit": "deaths per 1000 births",
+   "who_core_list_entry": "Stillbirth rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 21
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 24,
+     "TKM": 24,
+     "UZB": 21
+    },
+    "reference_countries": 18,
+    "reference_country_years": 428,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.008,
+    "reference": 0.822
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 120,
+     "right": 38
+    },
+    "reference": {
+     "country_years": 428,
+     "right": 161
+    }
+   },
+   "fails_rule": "comparison",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_82?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:32Z",
+    "sha256": "7285f774aca82377f6ada6bd2f07c10fddca8ca426caf0c454ecae417746f445",
+    "bytes": 190951,
+    "data_updated_on": "2026-10-23T05:36:52.953"
+   }
+  },
+  {
+   "code": "HFA_176",
+   "title": "Suicide and self-inflicted injury, all ages, per 100 000, by sex (age-standardized death rate)",
+   "unit": "deaths per 100 000",
+   "who_core_list_entry": "Suicide rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.STA.SUIC.P5",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 8,
+     "TKM": 14,
+     "UZB": 17
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 4,
+     "KGZ": 7,
+     "TJK": 7,
+     "TKM": 3,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 398,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [
+    {
+     "code": "SH.STA.SUIC.P5",
+     "title": "Suicide mortality rate (per 100,000 population)",
+     "central_asia": {
+      "country_years": 83,
+      "agree": 19
+     },
+     "reference": {
+      "country_years": 373,
+      "agree": 56
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.165,
+    "reference": 0.065
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 85,
+     "right": 5
+    },
+    "reference": {
+     "country_years": 398,
+     "right": 98
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_176?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:34Z",
+    "sha256": "8cda7e8e5ff0decf218a9c0852f5a28a366e28837bc8e449a32b976ebe2300ac",
+    "bytes": 212434,
+    "data_updated_on": "2026-10-23T05:38:02.93"
+   }
+  },
+  {
+   "code": "HFA_167",
+   "title": "Motor vehicle traffic accidents, all ages, per 100 000, by sex (age-standardized death rate)",
+   "unit": "deaths per 100 000",
+   "who_core_list_entry": "Death rate due to road traffic injuries",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.STA.TRAF.P5",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 14,
+     "KGZ": 23,
+     "TJK": 8,
+     "TKM": 0,
+     "UZB": 17
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 5,
+     "KGZ": 20,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 4
+    },
+    "reference_countries": 18,
+    "reference_country_years": 397,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [
+    {
+     "code": "SH.STA.TRAF.P5",
+     "title": "Mortality caused by road traffic injury (per 100,000 population)",
+     "central_asia": {
+      "country_years": 56,
+      "agree": 23
+     },
+     "reference": {
+      "country_years": 346,
+      "agree": 65
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.081,
+    "reference": 0.529
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 59,
+     "right": 8
+    },
+    "reference": {
+     "country_years": 397,
+     "right": 81
+    }
+   },
+   "fails_rule": "coverage",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_167?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:37Z",
+    "sha256": "d77af23b608920d4c8211322b4aa77e6b03f79092d52ef4111d5f7f10e420179",
+    "bytes": 207741,
+    "data_updated_on": "2026-10-23T05:37:54.61"
+   }
+  },
+  {
+   "code": "HFA_185",
+   "title": "Homicide and intentional injury, all ages, per 100 000, by sex (age-standardized death rate)",
+   "unit": "deaths per 100 000",
+   "who_core_list_entry": "Mortality rate due to homicide",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "VC.IHR.PSRC.P5",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 8,
+     "TKM": 14,
+     "UZB": 17
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 11,
+     "KGZ": 12,
+     "TJK": 5,
+     "TKM": 6,
+     "UZB": 14
+    },
+    "reference_countries": 18,
+    "reference_country_years": 396,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [
+    {
+     "code": "VC.IHR.PSRC.P5",
+     "title": "Intentional homicides (per 100,000 people)",
+     "central_asia": {
+      "country_years": 66,
+      "agree": 29
+     },
+     "reference": {
+      "country_years": 339,
+      "agree": 277
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.624,
+    "reference": 1.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 85,
+     "right": 8
+    },
+    "reference": {
+     "country_years": 396,
+     "right": 330
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_185?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:38Z",
+    "sha256": "b2a731fa05e53f6c976262929384d2501ab10cfaad14a81783a855edef0c7589",
+    "bytes": 210702,
+    "data_updated_on": "2026-10-23T05:38:09.23"
+   }
+  },
+  {
+   "code": "HFA_305",
+   "title": "Incidence of tuberculosis per 100 000",
+   "unit": "cases per 100 000 population",
+   "who_core_list_entry": "TB notification rate",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_307",
+   "world_bank_series": {
+    "code": "SH.TBS.INCD",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 22,
+     "KGZ": 22,
+     "TJK": 22,
+     "TKM": 22,
+     "UZB": 22
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 17,
+     "KGZ": 0,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 393,
+    "first_year": 2000,
+    "last_year": 2021
+   },
+   "agreement": [
+    {
+     "code": "HFA_307",
+     "title": "Estimated incidence of tuberculosis per 100 000",
+     "central_asia": {
+      "country_years": 110,
+      "agree": 17
+     },
+     "reference": {
+      "country_years": 393,
+      "agree": 36
+     }
+    },
+    {
+     "code": "SH.TBS.INCD",
+     "title": "Incidence of tuberculosis (per 100,000 people)",
+     "central_asia": {
+      "country_years": 110,
+      "agree": 22
+     },
+     "reference": {
+      "country_years": 393,
+      "agree": 43
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.226
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 110,
+     "right": 12
+    },
+    "reference": {
+     "country_years": 393,
+     "right": 79
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_305?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:42Z",
+    "sha256": "ffcfae8413f18f7dbec3a76475d325378ed42c3438a92632a6093dd3b8b6c7b3",
+    "bytes": 173683,
+    "data_updated_on": "2026-10-23T05:39:43.923"
+   }
+  },
+  {
+   "code": "HFA_307",
+   "title": "Estimated incidence of tuberculosis per 100 000",
+   "unit": "cases per 100 000 population",
+   "who_core_list_entry": "TB incidence rate",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_305",
+   "world_bank_series": {
+    "code": "SH.TBS.INCD",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 22,
+     "KGZ": 22,
+     "TJK": 22,
+     "TKM": 22,
+     "UZB": 22
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 16,
+     "KGZ": 0,
+     "TJK": 0,
+     "TKM": 0,
+     "UZB": 0
+    },
+    "reference_countries": 18,
+    "reference_country_years": 396,
+    "first_year": 2000,
+    "last_year": 2021
+   },
+   "agreement": [
+    {
+     "code": "HFA_305",
+     "title": "Incidence of tuberculosis per 100 000",
+     "central_asia": {
+      "country_years": 110,
+      "agree": 17
+     },
+     "reference": {
+      "country_years": 393,
+      "agree": 47
+     }
+    },
+    {
+     "code": "SH.TBS.INCD",
+     "title": "Incidence of tuberculosis (per 100,000 people)",
+     "central_asia": {
+      "country_years": 110,
+      "agree": 45
+     },
+     "reference": {
+      "country_years": 396,
+      "agree": 269
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.134
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 110,
+     "right": 22
+    },
+    "reference": {
+     "country_years": 396,
+     "right": 82
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_307?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:43Z",
+    "sha256": "074d6a785b5092a4e1e337b5ac12dec9f27e1edb43aedb0f72f0a16960a4b99f",
+    "bytes": 98454,
+    "data_updated_on": "2026-10-23T05:39:45.473"
+   }
+  },
+  {
+   "code": "HFA_318",
+   "title": "Incidence of viral hepatitis B per 100 000",
+   "unit": "cases per 100 000 population",
+   "who_core_list_entry": "Hepatitis B incidence",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 12,
+     "KGZ": 12,
+     "TJK": 12,
+     "TKM": 9,
+     "UZB": 11
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 12,
+     "KGZ": 12,
+     "TJK": 12,
+     "TKM": 9,
+     "UZB": 11
+    },
+    "reference_countries": 18,
+    "reference_country_years": 198,
+    "first_year": 2000,
+    "last_year": 2013
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.016,
+    "reference": 0.379
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 60,
+     "right": 6
+    },
+    "reference": {
+     "country_years": 198,
+     "right": 27
+    }
+   },
+   "fails_rule": "comparison",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_318?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:44Z",
+    "sha256": "aaa9b2e59a68c388b08a6a1994d16c6ac3e3ee2bc1d5a2e425bfd08d011fee55",
+    "bytes": 90624,
+    "data_updated_on": "2026-10-23T05:39:54.29"
+   }
+  },
+  {
+   "code": "HFA_357",
+   "title": "Incidence of cancer per 100 000, by sex",
+   "unit": "cases per 100 000 population",
+   "who_core_list_entry": "Cancer incidence, by type of cancer",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "reference_countries": 16,
+    "reference_country_years": 342,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 119,
+     "right": 23
+    },
+    "reference": {
+     "country_years": 342,
+     "right": 151
+    }
+   },
+   "fails_rule": "comparison",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_357?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:46Z",
+    "sha256": "04c2ac1659f78a20f9e876a6cfeac8e5aa1d15d2e9c2113db468f2405d3d2e70",
+    "bytes": 148317,
+    "data_updated_on": "2026-10-23T05:40:24.86"
+   }
+  },
+  {
+   "code": "HFA_622",
+   "title": "Age-standardized prevalence of current tobacco smoking among people aged 15 years and over, WHO estimates (%), by sex",
+   "unit": "%",
+   "who_core_list_entry": "Tobacco use among persons aged 15+ years",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.PRV.SMOK",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 13,
+     "KGZ": 13,
+     "TJK": 0,
+     "TKM": 13,
+     "UZB": 13
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 13,
+     "KGZ": 9,
+     "TJK": 0,
+     "TKM": 12,
+     "UZB": 10
+    },
+    "reference_countries": 18,
+    "reference_country_years": 234,
+    "first_year": 2000,
+    "last_year": 2030
+   },
+   "agreement": [
+    {
+     "code": "SH.PRV.SMOK",
+     "title": "Prevalence of current tobacco use (% of adults)",
+     "central_asia": {
+      "country_years": 32,
+      "agree": 24
+     },
+     "reference": {
+      "country_years": 144,
+      "agree": 109
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.058,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 52,
+     "right": 0
+    },
+    "reference": {
+     "country_years": 234,
+     "right": 99
+    }
+   },
+   "fails_rule": "coverage",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_622?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:50Z",
+    "sha256": "9c8703c7f386e66828b27c6483828bf37aecfe0f3d7f755d8caf6bb3771b9d4a",
+    "bytes": 61536,
+    "data_updated_on": "2026-10-23T05:43:37.98"
+   }
+  },
+  {
+   "code": "HFA_627",
+   "title": "Age-standardized prevalence of overweight (defined as BMI = 25 kg/m2) in people aged 18 years and over, WHO estimates (%), by sex",
+   "unit": "%",
+   "who_core_list_entry": "Overweight and obesity in adults",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 23,
+     "KGZ": 23,
+     "TJK": 23,
+     "TKM": 23,
+     "UZB": 23
+    },
+    "reference_countries": 18,
+    "reference_country_years": 414,
+    "first_year": 2000,
+    "last_year": 2022
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 115,
+     "right": 114
+    },
+    "reference": {
+     "country_years": 414,
+     "right": 230
+    }
+   },
+   "fails_rule": "baseline",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_627?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:51Z",
+    "sha256": "04444c68e1758e89cae31e68e2cd371e5daac9cab11f2990d2a43904102546ce",
+    "bytes": 212780,
+    "data_updated_on": "2026-10-23T05:43:41.71"
+   }
+  },
+  {
+   "code": "HFA_379",
+   "title": "Prevalence of diabetes mellitus (%)",
+   "unit": "%",
+   "who_core_list_entry": "Raised blood glucose/diabetes among adults",
+   "kind_of_series": "registered",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.STA.DIAB.ZS",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 11,
+     "KGZ": 11,
+     "TJK": 11,
+     "TKM": 11,
+     "UZB": 11
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 10,
+     "KGZ": 10,
+     "TJK": 10,
+     "TKM": 10,
+     "UZB": 10
+    },
+    "reference_countries": 13,
+    "reference_country_years": 187,
+    "first_year": 2006,
+    "last_year": 2019
+   },
+   "agreement": [
+    {
+     "code": "SH.STA.DIAB.ZS",
+     "title": "Diabetes prevalence (% of population ages 20 to 79)",
+     "central_asia": {
+      "country_years": 5,
+      "agree": 0
+     },
+     "reference": {
+      "country_years": 10,
+      "agree": 3
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 1.0,
+    "reference": 0.513
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 119,
+     "right": 91
+    },
+    "reference": {
+     "country_years": 187,
+     "right": 73
+    }
+   },
+   "fails_rule": "coverage",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_379?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:52Z",
+    "sha256": "76f1db9b60e2c528d63a14aeb07736969e44f977e072dff1d3b33b3301e94c6a",
+    "bytes": 82208,
+    "data_updated_on": "2026-10-23T05:40:41.987"
+   }
+  },
+  {
+   "code": "HFA_598",
+   "title": "Proportion (%) of births attended by skilled health personnel",
+   "unit": "%",
+   "who_core_list_entry": "Births attended by skilled health personnel",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.STA.BRTC.ZS",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 18,
+     "KGZ": 17,
+     "TJK": 20,
+     "TKM": 6,
+     "UZB": 21
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 18,
+     "KGZ": 17,
+     "TJK": 20,
+     "TKM": 6,
+     "UZB": 21
+    },
+    "reference_countries": 13,
+    "reference_country_years": 238,
+    "first_year": 2000,
+    "last_year": 2021
+   },
+   "agreement": [
+    {
+     "code": "SH.STA.BRTC.ZS",
+     "title": "Births attended by skilled health staff (% of total)",
+     "central_asia": {
+      "country_years": 79,
+      "agree": 79
+     },
+     "reference": {
+      "country_years": 215,
+      "agree": 215
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 85,
+     "right": 48
+    },
+    "reference": {
+     "country_years": 237,
+     "right": 169
+    }
+   },
+   "fails_rule": "coverage",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_598?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:55Z",
+    "sha256": "645276ed0bfbf1ea295708382655224bc7688055d45ef72001324e6908069628",
+    "bytes": 70814,
+    "data_updated_on": "2026-10-23T05:43:19.203"
+   }
+  },
+  {
+   "code": "HFA_612",
+   "title": "% of infants vaccinated against hepatitis B",
+   "unit": "%",
+   "who_core_list_entry": "Immunization coverage rate by vaccine",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": {
+    "code": "SH.IMM.HEPB",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 22,
+     "TKM": 22,
+     "UZB": 22
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 24,
+     "KGZ": 24,
+     "TJK": 22,
+     "TKM": 22,
+     "UZB": 22
+    },
+    "reference_countries": 15,
+    "reference_country_years": 290,
+    "first_year": 2000,
+    "last_year": 2023
+   },
+   "agreement": [
+    {
+     "code": "SH.IMM.HEPB",
+     "title": "Immunization, HepB3 (% of one-year-old children)",
+     "central_asia": {
+      "country_years": 114,
+      "agree": 114
+     },
+     "reference": {
+      "country_years": 273,
+      "agree": 266
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 114,
+     "right": 22
+    },
+    "reference": {
+     "country_years": 290,
+     "right": 36
+    }
+   },
+   "fails_rule": "one_concept",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_612?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:10:59Z",
+    "sha256": "4c13f9f2efb42c4ca65219d27700e5b8667823a4193d2024130e56fd90742cc2",
+    "bytes": 90674,
+    "data_updated_on": "2026-10-23T05:43:30.413"
+   }
+  },
+  {
+   "code": "HFA_509",
+   "title": "Dentists (physical persons) per 100 000",
+   "unit": "health professionals per 100 000 population",
+   "who_core_list_entry": "Health worker density and distribution",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "reference_countries": 18,
+    "reference_country_years": 251,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 29
+    },
+    "reference": {
+     "country_years": 251,
+     "right": 44
+    }
+   },
+   "fails_rule": "one_concept",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_509?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:07Z",
+    "sha256": "4bdd91a959f9c8b31517bca9ea3df5fb10cd5292d1670c67a666170fbeb5eb23",
+    "bytes": 114868,
+    "data_updated_on": "2026-10-23T05:42:11.19"
+   }
+  },
+  {
+   "code": "HFA_513",
+   "title": "Pharmacists (physical persons) per 100 000",
+   "unit": "health professionals per 100 000 population",
+   "who_core_list_entry": "Health worker density and distribution",
+   "kind_of_series": "reported",
+   "tolerance": {
+    "absolute": 1.0,
+    "relative": 0.1
+   },
+   "rounding_unit": 1.0,
+   "by_sex": false,
+   "other_who_europe_series": null,
+   "world_bank_series": null,
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 4,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 4,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "reference_countries": 18,
+    "reference_country_years": 237,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.469,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 64,
+     "right": 0
+    },
+    "reference": {
+     "country_years": 237,
+     "right": 33
+    }
+   },
+   "fails_rule": "coverage",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_513?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:07Z",
+    "sha256": "9c0fbafc08d7911dbd1f1597de225afaffd51357b05e67f0f128993496d246f1",
+    "bytes": 99480,
+    "data_updated_on": "2026-10-23T05:42:14.117"
+   }
+  },
+  {
+   "code": "HFA_565",
+   "title": "Total health expenditure as % of GDP, WHO estimates",
+   "unit": "%",
+   "who_core_list_entry": "Total current expenditure on health as % of gross domestic product",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.1,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.1,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_566",
+   "world_bank_series": {
+    "code": "SH.XPD.CHEX.GD.ZS",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 0,
+     "KGZ": 2,
+     "TJK": 8,
+     "TKM": 1,
+     "UZB": 3
+    },
+    "reference_countries": 18,
+    "reference_country_years": 270,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [
+    {
+     "code": "HFA_566",
+     "title": "Total health expenditure as % of GDP",
+     "central_asia": {
+      "country_years": 54,
+      "agree": 10
+     },
+     "reference": {
+      "country_years": 242,
+      "agree": 226
+     }
+    },
+    {
+     "code": "SH.XPD.CHEX.GD.ZS",
+     "title": "Current health expenditure (% of GDP)",
+     "central_asia": {
+      "country_years": 75,
+      "agree": 36
+     },
+     "reference": {
+      "country_years": 270,
+      "agree": 238
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 9
+    },
+    "reference": {
+     "country_years": 270,
+     "right": 132
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_565?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:08Z",
+    "sha256": "ba9dcfdaa186fa3c9cc6335a9868550d035d73aca5d30951578822d8b43482e8",
+    "bytes": 92208,
+    "data_updated_on": "2026-10-23T05:42:55.15"
+   }
+  },
+  {
+   "code": "HFA_572",
+   "title": "Public-sector health expenditure as % of total health expenditure, WHO estimates",
+   "unit": "%",
+   "who_core_list_entry": "Public domestic sources of current spending on health as % of current health expenditure",
+   "kind_of_series": "estimated",
+   "tolerance": {
+    "absolute": 0.5,
+    "relative": 0.1
+   },
+   "rounding_unit": 0.5,
+   "by_sex": false,
+   "other_who_europe_series": "HFA_573",
+   "world_bank_series": {
+    "code": "SH.XPD.GHED.CH.ZS",
+    "scale": 1,
+    "offset": 0
+   },
+   "coverage": {
+    "central_asia_years_with_9_references": {
+     "KAZ": 15,
+     "KGZ": 15,
+     "TJK": 15,
+     "TKM": 15,
+     "UZB": 15
+    },
+    "central_asia_years_after_agreement": {
+     "KAZ": 6,
+     "KGZ": 5,
+     "TJK": 8,
+     "TKM": 0,
+     "UZB": 5
+    },
+    "reference_countries": 18,
+    "reference_country_years": 270,
+    "first_year": 2000,
+    "last_year": 2014
+   },
+   "agreement": [
+    {
+     "code": "HFA_573",
+     "title": "Public-sector health expenditure as % of total health expenditure",
+     "central_asia": {
+      "country_years": 19,
+      "agree": 7
+     },
+     "reference": {
+      "country_years": 242,
+      "agree": 240
+     }
+    },
+    {
+     "code": "SH.XPD.GHED.CH.ZS",
+     "title": "Domestic general government health expenditure (% of current health expenditure)",
+     "central_asia": {
+      "country_years": 75,
+      "agree": 25
+     },
+     "reference": {
+      "country_years": 270,
+      "agree": 242
+     }
+    }
+   ],
+   "share_where_rounding_unit_exceeds_10_percent": {
+    "central_asia": 0.0,
+    "reference": 0.0
+   },
+   "regional_median_baseline": {
+    "central_asia": {
+     "country_years": 75,
+     "right": 18
+    },
+    "reference": {
+     "country_years": 270,
+     "right": 181
+    }
+   },
+   "fails_rule": "agreement",
+   "source": {
+    "url": "https://dw.euro.who.int/api/v5/measures/HFA_572?output=data%2Cmetadata&filter=COUNTRY%3AKAZ%2CKGZ%2CTJK%2CTKM%2CUZB%2CAUT%2CBEL%2CCHE%2CDEU%2CDNK%2CESP%2CFIN%2CFRA%2CGBR%2CGRC%2CIRL%2CISL%2CITA%2CLUX%2CNLD%2CNOR%2CPRT%2CSWE",
+    "retrieved_at": "2026-12-20T20:11:10Z",
+    "sha256": "d38f8950336b207fcfd4deab7a96f19c41e1ca5caaa868ab87fe2e94d9a5ded8",
+    "bytes": 93015,
+    "data_updated_on": "2026-10-23T05:43:00.57"
+   }
+  }
+ ],
+ "not_candidates": {
+  "HFA_97": "maternal mortality, left out by the design",
+  "HFA_349": "counts new HIV diagnoses, while the entry of WHO's list is the rate of new infections",
+  "HFA_592": "share of births to mothers under 20, while the entry is births per 1000 adolescents",
+  "HFA_326": "measles cases: zero or near zero in many years, so a relative tolerance has no meaning",
+  "HFA_101": "age-standardised death rates by broad cause are not an entry of WHO's list"
+ }
+}
