@@ -251,6 +251,7 @@ def info() -> None:
         "guard": "table inet r2guard" in rules and "table bridge r2guard" in rules
         and "@private4" in rules,
         "key": key, "images": images, "who_files_downloaded_epoch": downloaded, "leftover_containers": left,
+        "leftover_files": sorted(p.name for p in OUT.iterdir()) if OUT.exists() else [],
         "disk_free_bytes": shutil.disk_usage("/var/lib").free,
         "memory_available_kb": int(memory["MemAvailable"].split()[0]),
     }))  # fmt: skip

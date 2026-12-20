@@ -470,8 +470,11 @@ class Lima:
         check_credential(credential, subscription)
         if info["disk_free_bytes"] < MIN_VM_FREE:
             raise SystemExit(f"less than {MIN_VM_FREE / 1e9:.0f} GB free on the disk inside the machine")
-        if info["leftover_containers"]:
-            print(f"removing containers left by an interrupted run: {self.call('sweep').decode().strip()}", flush=True)
+        # The machine lock makes this the only runner, so containers and session files in the machine belong to a
+        # run that ended without its clean-up (journal.jsonl shows which session was in flight).
+        if info["leftover_containers"] or info.get("leftover_files"):
+            print(f"removing what an interrupted run left: containers {info['leftover_containers']}, files "
+                  f"{info.get('leftover_files')}; {self.call('sweep').decode().strip()}", flush=True)  # fmt: skip
         images = {}
         for name in sorted({CONDITIONS[c].image for c in conditions}):
             if name not in info["images"]:
