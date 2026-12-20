@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -56,10 +56,20 @@ def test_fallback_after_the_grace_hour():
     assert out["source"] == "drand" and out["seed"] == RANDOMNESS
 
 
-def test_fallback_when_nist_does_not_answer():
+def test_silence_waits_a_day_and_then_falls_back():
     r = seed.drand_round(T)
-    out = seed.seed_for(T, LATER, fake((None, b""), [drand(r), drand(r)]), wait=0)
-    assert out["source"] == "drand" and len(out["nist"]) == seed.TRIES
+    for silent in ((None, b""), (503, b"busy")):
+        attempts: list = []
+        with pytest.raises(seed.TooEarly, match="no answer"):
+            seed.seed_for(T, LATER + timedelta(minutes=1), fake(silent), wait=0, attempts=attempts)
+        assert len(attempts) == seed.TRIES  # the failed tries are kept
+        out = seed.seed_for(T, T + timedelta(hours=24), fake(silent, [drand(r), drand(r)]), wait=0, attempts=attempts)
+        assert out["source"] == "drand" and len(out["nist"]) == seed.TRIES and len(attempts) == 2 * seed.TRIES + 2
+
+
+def test_the_nist_pulse_wins_whenever_it_can_be_had():
+    out = seed.seed_for(T, T + timedelta(days=3), fake(pulse("2026-12-23T12:00:00.000Z", "D" * 128)), wait=0)
+    assert out["source"] == "nist" and out["seed"] == "D" * 128
 
 
 def test_drand_checks():
