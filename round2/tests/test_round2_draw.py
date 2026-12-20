@@ -213,3 +213,21 @@ def test_the_real_common_draw_finishes_on_1000_seeds(monkeypatch):
             load=loaded.__getitem__, compare=lambda indicator: compared[indicator["code"]],
         )  # fmt: skip
         assert len(pairs) == draw.N_COMMON
+
+
+def test_differences_name_every_changed_input():
+    frozen = {"inputs_sha256": {"a": "1", "b": "2"}, "excluded_questions_sha256": "x", "made_at": "then"}
+    assert draw.differences(frozen, {"inputs_sha256": {"a": "1", "b": "2"}, "excluded_questions_sha256": "x"}) == []
+    changed = draw.differences(frozen, {"inputs_sha256": {"a": "1", "c": "3"}, "excluded_questions_sha256": "y"})
+    assert changed == ["inputs_sha256: b", "inputs_sha256: c", "excluded_questions_sha256"]
+
+
+def test_main_draw_needs_the_frozen_inputs(tmp_path, monkeypatch):
+    seed_file = tmp_path / "seed.json"
+    seed_file.write_text('{"seed": "a beacon value"}')
+    (tmp_path / "practice.jsonl").write_text("")
+    argv = ["draw.py", "--seed-file", str(seed_file), "--out", str(tmp_path), "--raw", "x", "--exclude",
+            str(tmp_path / "practice.jsonl")]  # fmt: skip
+    monkeypatch.setattr("sys.argv", argv)
+    with pytest.raises(SystemExit):
+        draw.main()

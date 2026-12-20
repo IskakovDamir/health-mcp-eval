@@ -42,3 +42,17 @@ def test_records_split_large_documents():
     assert list(records(small)) == [json.dumps(small)]
     large = {"rows": [small] * 200}
     assert all(len(r) < 4000 for r in records(large))
+
+
+def test_cells_of_the_previous_index_are_kept(monkeypatch, tmp_path):
+    from round2 import published
+
+    monkeypatch.setattr(published, "REPOSITORIES", [])
+    previous = {"made_at": "then", "sources": [], "lookup_cells": [["KAZ", 2015, "I21", ["repo@abc:REPORT.md"]]],
+                "indicator_cells": [["UZB", 2010, "HFA_25", ["repo@abc:README.md"]]]}  # fmt: skip
+    out = published.build(tmp_path, previous=previous)
+    assert out["lookup_cells"] == previous["lookup_cells"] and out["indicator_cells"] == previous["indicator_cells"]
+    assert out["previous_index"]["cells_kept_that_the_current_files_no_longer_hold"] == {
+        "lookup_cells": 1,
+        "indicator_cells": 1,
+    }

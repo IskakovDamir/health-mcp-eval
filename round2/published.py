@@ -2,8 +2,9 @@
 
 Usage: uv run round2/published.py --root <folder that holds the repositories>
 
-For every public repository it reads the files tracked at the commit named in REPOSITORIES (git show, never the
-working tree, so that another session's uncommitted work cannot change the index) and records two kinds of cell:
+For every public repository it asks GitHub which commit the branch in REPOSITORIES points to now (git ls-remote of
+the public address, so that local commits nobody can see yet and a stale local branch cannot change the index), reads
+the files tracked at that commit from the local copy (git show, never the working tree) and records two kinds of cell:
 
 - lookup cells, (country, year, three-character ICD-10 code): from the cause arguments in the manifests of
   central-asia-yll and coding-shifts when they select a single category, from tables with a code column, from the
@@ -15,7 +16,8 @@ working tree, so that another session's uncommitted work cannot change the index
 A block is a line of a CSV file, a run of non-empty lines of any other text file, a string inside a JSON file, or a
 JSON object or list that is shorter than 4,000 characters when written out. A
 cell found anywhere is excluded whatever the sex, the age group or the value, which leaves out more than strictly
-needed. The output is published.json, which the draw reads by its SHA-256.
+needed. Every cell of the previous published.json is kept, because the public history still holds a file that has
+changed since. The output is published.json, which the draw reads by its SHA-256.
 """
 
 from __future__ import annotations
@@ -195,15 +197,28 @@ def structured(path: str, text: str) -> set[tuple[str, int, str]]:
     return out
 
 
-def build(root: Path) -> dict[str, Any]:
+def public_commit(folder: Path, slug: str, branch: str) -> str:
+    """The commit that the branch points to on GitHub now; it must already be in the local copy."""
+    url = f"https://github.com/{slug}.git"
+    line = git(folder, "ls-remote", url, f"refs/heads/{branch}").split()
+    if not line:
+        raise SystemExit(f"{url} has no branch {branch}")
+    commit = line[0]
+    if subprocess.run(["git", "-C", str(folder), "cat-file", "-e", f"{commit}^{{commit}}"]).returncode:
+        raise SystemExit(f"{slug}@{branch} is at {commit[:7]} on GitHub, which {folder} lacks; fetch it first")
+    return commit
+
+
+def build(root: Path, local: bool = False, previous: dict[str, Any] | None = None) -> dict[str, Any]:
     lookups: dict[tuple[str, int, str], set[str]] = defaultdict(set)
     indicators: dict[tuple[str, int, str], set[str]] = defaultdict(set)
     sources = []
     for slug, folder_name, branch, upstream in REPOSITORIES:
         folder = root / folder_name
-        commit = git(folder, "rev-parse", branch).strip()
+        commit = git(folder, "rev-parse", branch).strip() if local else public_commit(folder, slug, branch)
         names = [n for n in files_at(folder, commit, upstream) if not SKIP.search(n)]
-        sources.append({"repository": slug, "branch": branch, "commit": commit, "files_read": len(names)})
+        sources.append({"repository": slug, "branch": branch, "commit": commit, "files_read": len(names),
+                        "ref": "local branch" if local else f"https://github.com/{slug}.git refs/heads/{branch}"})  # fmt: skip
         for name in names:
             data = subprocess.run(["git", "-C", str(folder), "show", f"{commit}:{name}"], capture_output=True).stdout
             if b"\0" in data[:4096]:
@@ -220,6 +235,15 @@ def build(root: Path) -> dict[str, Any]:
                     indicators[cell].add(where)
         print(f"{slug}: {len(names)} files, {len(lookups)} lookup cells, {len(indicators)} indicator cells so far")
 
+    # A file that changed or went away stays readable in the public history, so every cell of the previous index is
+    # kept: once excluded, a cell stays excluded.
+    carried = {"lookup_cells": 0, "indicator_cells": 0}
+    for key, cells in (("lookup_cells", lookups), ("indicator_cells", indicators)):
+        for c, y, k, where in (previous or {}).get(key, []):
+            if (c, y, k) not in cells:
+                carried[key] += 1
+            cells[(c, y, k)].update(where)
+
     def rows(cells: dict[tuple[str, int, str], set[str]]) -> list[list[Any]]:
         return [[c, y, k, sorted(w)[:3]] for (c, y, k), w in sorted(cells.items())]
 
@@ -227,18 +251,22 @@ def build(root: Path) -> dict[str, Any]:
         "made_at": now(),
         "rule": __doc__.split("Usage")[0].strip(),
         "sources": sources,
+        "previous_index": {"made_at": previous.get("made_at"), "sources": previous.get("sources"),
+                           "cells_kept_that_the_current_files_no_longer_hold": carried} if previous else None,
         "lookup_cells": rows(lookups),
         "indicator_cells": rows(indicators),
-    }
+    }  # fmt: skip
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--local", action="store_true", help="read the local branches instead of the public ones (tests)")
     args = ap.parse_args()
-    out = build(args.root)
+    target = HERE / "published.json"
+    out = build(args.root, args.local, json.loads(target.read_text()) if target.exists() else None)
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
-    (HERE / "published.json").write_text(text)
+    target.write_text(text)
     print(f"{len(out['lookup_cells'])} lookup cells, {len(out['indicator_cells'])} indicator cells, "
           f"sha256 {sha256_bytes(text.encode())}")  # fmt: skip
 
