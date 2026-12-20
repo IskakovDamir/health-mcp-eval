@@ -52,7 +52,8 @@ def empty_exclusions(lookup=(), indicator=(), used=()):
 
 def test_lookups_follow_the_rules():
     connection = database()
-    files = [{"file": "morticd10_part1.zip"}, {"file": wmd.CODES_FILE}]
+    keys = ("url", "bytes", "sha256", "server_last_modified")
+    files = [{"file": name, **dict.fromkeys(keys)} for name in ("morticd10_part1.zip", wmd.CODES_FILE)]
     published = [("KAZ", 2016, "J18"), ("KGZ", 2017, "I21")]
     log = draw.Log()
     pairs = draw.draw_lookups("test-seed", connection, files, empty_exclusions(lookup=published), log)
