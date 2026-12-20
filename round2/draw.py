@@ -102,9 +102,12 @@ def comparison_values(cell: hfa.Cell, value: float, others: list[hfa.Series], to
     ]
 
 
-def draw_common(seed: str, indicators: list[dict[str, Any]], names: dict[str, Any], ex: Exclusions, log: Log) -> list:
-    series = {i["code"]: hfa.who_series(i["code"]) for i in indicators}
-    others = {i["code"]: comparisons(i) for i in indicators}
+def draw_common(
+    seed: str, indicators: list[dict[str, Any]], names: dict[str, Any], ex: Exclusions, log: Log,
+    load: Any = hfa.who_series, compare: Any = comparisons,
+) -> list:  # fmt: skip
+    series = {i["code"]: load(i["code"]) for i in indicators}
+    others = {i["code"]: compare(i) for i in indicators}
     slots = Stream(seed, "common:slots").shuffled([c for c in CENTRAL_ASIA for _ in range(N_COMMON // 5)])
     pick = Stream(seed, "common:draw")
     used_by_indicator: Counter[str] = Counter()
