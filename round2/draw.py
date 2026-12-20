@@ -284,14 +284,13 @@ def raw_files(folder: Path) -> list[dict[str, Any]]:
     return out
 
 
-def git_state() -> dict[str, Any]:
+def git_state(paths: list[str]) -> dict[str, Any]:
+    """The commit of the code, and whether any of the code or input files differ from it."""
+
     def run(*args: str) -> str:
         return subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True).stdout.strip()
 
-    return {
-        "commit": run("rev-parse", "HEAD"),
-        "uncommitted_changes_in_round2": bool(run("status", "--porcelain", ".")),
-    }
+    return {"commit": run("rev-parse", "HEAD"), "code_or_inputs_changed": bool(run("status", "--porcelain", *paths))}
 
 
 def main() -> None:
