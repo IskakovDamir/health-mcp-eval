@@ -1,0 +1,653 @@
+% References for the technical report on health-mcp-eval (github.com/IskakovDamir/health-mcp-eval).
+%
+% Every entry was checked on 2026-12-21 by an AI agent (Claude Code). The author still has to open and read each source
+% before the report is published. Entries with a Crossref DOI copy authors, title, venue, year, volume, issue and pages
+% from the Crossref record (api.crossref.org/works/DOI). arXiv entries copy title, authors and dates from the arXiv API
+% record of the version named in the entry. Web pages were read on the date in urldate. What each source may be cited for
+% was checked against its abstract, or against the page itself where there is no abstract, and is listed with the
+% drafting notes outside the repository. The line "% check:" above each entry says how it was checked.
+%
+% Four entries are carried over from analysis/central-asia-yll/paper/references.bib with their checks of 2026-12-21
+% (who2026mortalitydb, who2026mdbdoc, who2026ghemethods, whoeurope2026hfamdb); their howpublished fields now describe the
+% files and API reads of this evaluation, taken from questions.jsonl. martinez2019reflection comes from the same file and
+% was resolved on Crossref again.
+%
+% Dashes: no en or em dash is written anywhere. Page ranges use a double hyphen inside the pages field only; titles use hyphens.
+
+% ===============================================================================================================
+% Model Context Protocol and the agent harness
+% ===============================================================================================================
+
+% check: https://modelcontextprotocol.io/specification/latest redirected to /specification/2026-07-28 on 2026-12-21; the
+% versioning page said "The current protocol version is 2026-07-28". The overview says MCP uses JSON-RPC 2.0 messages
+% between hosts, clients and servers, and that servers offer resources, prompts and tools. The revision stands in the
+% note and the URL; a version field is left out, since citeproc reads a value with hyphens as a range.
+@online{mcp2026specification,
+  author       = {{Model Context Protocol}},
+  title        = {Model Context Protocol Specification},
+  url          = {https://modelcontextprotocol.io/specification/2026-07-28},
+  urldate      = {2026-12-21},
+  note         = {Revision 2026-07-28, the current protocol version on the date of reading according to the
+                  specification's versioning page},
+}
+
+% check: page title "CLI reference - Claude Code Docs", read 2026-12-21. It documents the flags tools (an empty value
+% disables all built-in tools), strict-mcp-config, setting-sources, no-session-persistence (print mode only),
+% allowedTools (tools that execute without prompting for permission) and permission-prompts with the value none, with
+% which Claude Code denies permission prompts (Claude Code v2.1.259 or later). The page describes the current Claude
+% Code, not version 2.1.304 as such.
+@online{anthropic2026claudecodecli,
+  author       = {{Anthropic}},
+  title        = {{CLI} reference},
+  organization = {Claude Code Docs},
+  url          = {https://code.claude.com/docs/en/cli-reference},
+  urldate      = {2026-12-21},
+}
+
+% check: page heading "Tools reference", read 2026-12-21. Its section "WebFetch tool behavior" says that for most
+% pages Claude does not see the full text: it asks a question about the page, and a separate model call reads the
+% page and returns an answer. The page describes the current Claude Code, not version 2.1.304 as such.
+@online{anthropic2026claudecodetools,
+  author       = {{Anthropic}},
+  title        = {Tools reference},
+  organization = {Claude Code Docs},
+  url          = {https://code.claude.com/docs/en/tools-reference},
+  urldate      = {2026-12-21},
+}
+
+% ===============================================================================================================
+% Tool-using language-model agents
+% ===============================================================================================================
+
+% check: Crossref 10.52202/075280-2997 (NeurIPS 36, pp. 68539-68551, 9 authors; arXiv v1 lists 8, without Hambro).
+% Abstract read in OpenAlex and on arXiv 2302.04761.
+@inproceedings{schick2023toolformer,
+  author       = {Schick, Timo and Dwivedi-Yu, Jane and Dessi, Roberto and Raileanu, Roberta and Lomeli, Maria and
+                  Hambro, Eric and Zettlemoyer, Luke and Cancedda, Nicola and Scialom, Thomas},
+  title        = {Toolformer: Language Models Can Teach Themselves to Use Tools},
+  booktitle    = {Advances in Neural Information Processing Systems 36},
+  year         = {2023},
+  pages        = {68539--68551},
+  doi          = {10.52202/075280-2997},
+}
+
+% check: arXiv API, 2210.03629v3 (2023-03-10), 7 authors; the arXiv comment says v3 is the ICLR camera-ready version.
+% Abstract read on arXiv.
+@misc{yao2023react,
+  author       = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and
+                  Cao, Yuan},
+  title        = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  year         = {2023},
+  eprint       = {2210.03629},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CL},
+  version      = {3},
+  url          = {https://arxiv.org/abs/2210.03629v3},
+  note         = {ICLR 2023 camera-ready version according to the arXiv comment},
+}
+
+% check: arXiv API, 2005.11401v4 (2021-04-12), 12 authors; the arXiv comment says "Accepted at NeurIPS 2020".
+% Abstract read on arXiv.
+@misc{lewis2020rag,
+  author       = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and
+                  Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and
+                  Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title        = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  year         = {2020},
+  eprint       = {2005.11401},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CL},
+  version      = {4},
+  url          = {https://arxiv.org/abs/2005.11401v4},
+  note         = {Accepted at NeurIPS 2020 according to the arXiv comment},
+}
+
+% ===============================================================================================================
+% Agents and tool collections for biomedical data
+% ===============================================================================================================
+
+% check: arXiv API, 2509.23426. v1 and v2 (2025-09-27, 2025-10-22) are titled "Democratizing AI scientists using
+% ToolUniverse"; v3 (2026-08-07) carries the title below. 11 authors, last author Zitnik. Abstract of v3 read on arXiv.
+@misc{gao2025tooluniverse,
+  author       = {Gao, Shanghua and Zhu, Richard and Sui, Pengwei and Kong, Zhenglun and Aldogom, Sufian and
+                  Huang, Yepeng and Noori, Ayush and Shamji, Reza and Parvataneni, Krishna and
+                  Tsiligkaridis, Theodoros and Zitnik, Marinka},
+  title        = {{ToolUniverse}: An open platform for democratizing {AI} scientists},
+  year         = {2025},
+  eprint       = {2509.23426},
+  archiveprefix = {arXiv},
+  version      = {3},
+  url          = {https://arxiv.org/abs/2509.23426v3},
+  note         = {Version 3 of 7 August 2026; versions 1 and 2 were titled "Democratizing AI scientists using
+                  ToolUniverse"},
+}
+
+% check: arXiv API, 2503.10970v1 (2025-03-14), 8 authors. Abstract read on arXiv; it introduces ToolUniverse with 211
+% tools.
+@misc{gao2025txagent,
+  author       = {Gao, Shanghua and Zhu, Richard and Kong, Zhenglun and Noori, Ayush and Su, Xiaorui and
+                  Ginder, Curtis and Tsiligkaridis, Theodoros and Zitnik, Marinka},
+  title        = {{TxAgent}: An {AI} Agent for Therapeutic Reasoning Across a Universe of Tools},
+  year         = {2025},
+  eprint       = {2503.10970},
+  archiveprefix = {arXiv},
+  version      = {1},
+  url          = {https://arxiv.org/abs/2503.10970v1},
+}
+
+% check: Crossref 10.1038/s41587-025-02900-9 (Nat Biotechnol 43(11):1755-1757, 20 authors including the group author
+% "Scverse Community"; Europe PMC PMID 41199021 lists 17). A correspondence without an abstract: its opening paragraph and
+% code availability statement were read on nature.com on 2026-12-21.
+@article{kuehl2025biocontextai,
+  author       = {Kuehl, Malte and Schaub, Darius P. and Carli, Francesco and Heumos, Lukas and Hellmig, Malte and
+                  Fern{\'a}ndez-Zapata, Camila and Kaiser, Nico and Schaul, Jonathan and Kulaga, Anton and
+                  Usanov, Nikolay and {Scverse Community} and Koutrouli, Mikaela and Ergen, Can and Palla, Giovanni and
+                  Krebs, Christian F. and Panzer, Ulf and Bonn, Stefan and Lobentanzer, Sebastian and
+                  Saez-Rodriguez, Julio and Puelles, Victor G.},
+  title        = {{BioContextAI} is a community hub for agentic biomedical systems},
+  journal      = {Nature Biotechnology},
+  year         = {2025},
+  volume       = {43},
+  number       = {11},
+  pages        = {1755--1757},
+  doi          = {10.1038/s41587-025-02900-9},
+}
+
+% check: https://biocontext.ai/registry answered 200 on 2026-12-21 with the heading "A community registry of biomedical
+% MCP servers for agentic AI". The registry repository is named in the code availability statement of
+% kuehl2025biocontextai.
+@online{biocontextai2026registry,
+  author       = {{BioContextAI}},
+  title        = {{MCP} Server Registry},
+  url          = {https://biocontext.ai/registry},
+  urldate      = {2026-12-21},
+  note         = {Registry repository: https://github.com/biocontext-ai/registry},
+}
+
+% check: Crossref 10.1101/2025.05.30.656746 (posted content, bioRxiv, posted 2025-06-02, 23 authors). Abstract read in
+% Crossref.
+@misc{huang2025biomni,
+  author       = {Huang, Kexin and Zhang, Serena and Wang, Hanchen and Qu, Yuanhao and Lu, Yingzhou and
+                  Roohani, Yusuf and Li, Ryan and Qiu, Lin and Li, Gavin and Zhang, Junze and Yin, Di and
+                  Marwaha, Shruti and Carter, Jennefer N. and Zhou, Xin and Wheeler, Matthew and
+                  Bernstein, Jonathan A. and Wang, Mengdi and He, Peng and Zhou, Jingtian and Snyder, Michael and
+                  Cong, Le and Regev, Aviv and Leskovec, Jure},
+  title        = {Biomni: A General-Purpose Biomedical {AI} Agent},
+  howpublished = {bioRxiv preprint},
+  year         = {2025},
+  doi          = {10.1101/2025.05.30.656746},
+}
+
+% check: Crossref 10.1093/bioinformatics/btae075 (Bioinformatics 40(2), article btae075, 2024, 4 authors). Abstract
+% read in Crossref.
+@article{jin2024genegpt,
+  author       = {Jin, Qiao and Yang, Yifan and Chen, Qingyu and Lu, Zhiyong},
+  title        = {{GeneGPT}: augmenting large language models with domain tools for improved access to biomedical
+                  information},
+  journal      = {Bioinformatics},
+  year         = {2024},
+  volume       = {40},
+  number       = {2},
+  pages        = {btae075},
+  doi          = {10.1093/bioinformatics/btae075},
+}
+
+% ===============================================================================================================
+% Benchmarks of language models and agents on health and biomedical tasks
+% ===============================================================================================================
+
+% check: Crossref 10.1056/AIdbp2500144 (NEJM AI 2(9), 2025-08-28, 7 authors); abstract read in Europe PMC (PMID
+% 42932685). The arXiv preprint 2501.14654 has the longer title "MedAgentBench: A Realistic Virtual EHR Environment ...".
+@article{jiang2025medagentbench,
+  author       = {Jiang, Yixing and Black, Kameron C. and Geng, Gloria and Park, Danny and Zou, James and
+                  Ng, Andrew Y. and Chen, Jonathan H.},
+  title        = {{MedAgentBench}: A Virtual {EHR} Environment to Benchmark Medical {LLM} Agents},
+  journal      = {NEJM AI},
+  year         = {2025},
+  volume       = {2},
+  number       = {9},
+  pages        = {AIdbp2500144},
+  doi          = {10.1056/AIdbp2500144},
+}
+
+% check: Crossref 10.1093/bioinformatics/btae230 (Bioinformatics 40(Supplement_1):i266-i276, 2024, 6 authors). Abstract
+% read in Crossref.
+@article{tang2024biocoder,
+  author       = {Tang, Xiangru and Qian, Bill and Gao, Rick and Chen, Jiakang and Chen, Xinyun and
+                  Gerstein, Mark B.},
+  title        = {{BioCoder}: a benchmark for bioinformatics code generation with large language models},
+  journal      = {Bioinformatics},
+  year         = {2024},
+  volume       = {40},
+  number       = {Supplement 1},
+  pages        = {i266--i276},
+  doi          = {10.1093/bioinformatics/btae230},
+}
+
+% check: arXiv API, 2407.10362v3 (2024-07-17), 9 authors; no journal reference on arXiv. Abstract read on arXiv.
+@misc{laurent2024labbench,
+  author       = {Laurent, Jon M. and Janizek, Joseph D. and Ruzo, Michael and Hinks, Michaela M. and
+                  Hammerling, Michael J. and Narayanan, Siddharth and Ponnapati, Manvitha and White, Andrew D. and
+                  Rodriques, Samuel G.},
+  title        = {{LAB-Bench}: Measuring Capabilities of Language Models for Biology Research},
+  year         = {2024},
+  eprint       = {2407.10362},
+  archiveprefix = {arXiv},
+  version      = {3},
+  url          = {https://arxiv.org/abs/2407.10362v3},
+}
+
+% check: arXiv API, 2503.00096v3 (2025-10-08), 9 authors; no journal reference on arXiv. Abstract read on arXiv.
+@misc{mitchener2025bixbench,
+  author       = {Mitchener, Ludovico and Laurent, Jon M. and Andonian, Alex and Tenmann, Benjamin and
+                  Narayanan, Siddharth and Wellawatte, Geemi P. and White, Andrew and Sani, Lorenzo and
+                  Rodriques, Samuel G.},
+  title        = {{BixBench}: a Comprehensive Benchmark for {LLM}-based Agents in Computational Biology},
+  year         = {2025},
+  eprint       = {2503.00096},
+  archiveprefix = {arXiv},
+  version      = {3},
+  url          = {https://arxiv.org/abs/2503.00096v3},
+}
+
+% check: arXiv API, 2411.04368v1 (2024-11-07), 8 authors. Abstract read on arXiv.
+@misc{wei2024simpleqa,
+  author       = {Wei, Jason and Karina, Nguyen and Chung, Hyung Won and Jiao, Yunxin Joy and Papay, Spencer and
+                  Glaese, Amelia and Schulman, John and Fedus, William},
+  title        = {Measuring short-form factuality in large language models},
+  year         = {2024},
+  eprint       = {2411.04368},
+  archiveprefix = {arXiv},
+  version      = {1},
+  url          = {https://arxiv.org/abs/2411.04368v1},
+}
+
+% ===============================================================================================================
+% Hallucination, retrieval and abstention
+% ===============================================================================================================
+
+% check: Crossref 10.1145/3571730 (ACM Computing Surveys 55(12):1-38, online 2023-03-03, 10 authors). Abstract read in
+% Crossref.
+@article{ji2023survey,
+  author       = {Ji, Ziwei and Lee, Nayeon and Frieske, Rita and Yu, Tiezheng and Su, Dan and Xu, Yan and
+                  Ishii, Etsuko and Bang, Ye Jin and Madotto, Andrea and Fung, Pascale},
+  title        = {Survey of Hallucination in Natural Language Generation},
+  journal      = {ACM Computing Surveys},
+  year         = {2023},
+  volume       = {55},
+  number       = {12},
+  pages        = {1--38},
+  doi          = {10.1145/3571730},
+}
+
+% check: Crossref 10.18653/v1/2021.findings-emnlp.320 (Findings of EMNLP 2021, pp. 3784-3803, 5 authors). Abstract read
+% in OpenAlex and on arXiv 2104.07567.
+@inproceedings{shuster2021retrieval,
+  author       = {Shuster, Kurt and Poff, Spencer and Chen, Moya and Kiela, Douwe and Weston, Jason},
+  title        = {Retrieval Augmentation Reduces Hallucination in Conversation},
+  booktitle    = {Findings of the Association for Computational Linguistics: {EMNLP} 2021},
+  year         = {2021},
+  pages        = {3784--3803},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/2021.findings-emnlp.320},
+}
+
+% check: Crossref 10.18653/v1/2023.acl-long.546 (ACL 2023 long papers, pp. 9802-9822, 6 authors). Abstract of the ACL
+% version read in OpenAlex.
+@inproceedings{mallen2023when,
+  author       = {Mallen, Alex and Asai, Akari and Zhong, Victor and Das, Rajarshi and Khashabi, Daniel and
+                  Hajishirzi, Hannaneh},
+  title        = {When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric
+                  Memories},
+  booktitle    = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1:
+                  Long Papers)},
+  year         = {2023},
+  pages        = {9802--9822},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/2023.acl-long.546},
+}
+
+% check: arXiv API, 2409.13741v1 (2024-09-10), 8 authors. The arXiv title has a double hyphen, written here as a
+% spaced hyphen. Abstract read on arXiv.
+@misc{radhakrishnan2024knowing,
+  author       = {Radhakrishnan, Prashanth and Chen, Jennifer and Xu, Bo and Ramaswami, Prem and Pho, Hannah and
+                  Olmos, Adriana and Manyika, James and Guha, R. V.},
+  title        = {Knowing When to Ask - Bridging Large Language Models and Data},
+  year         = {2024},
+  eprint       = {2409.13741},
+  archiveprefix = {arXiv},
+  version      = {1},
+  url          = {https://arxiv.org/abs/2409.13741v1},
+}
+
+% check: arXiv API, 2509.04664v1 (2025-09-04), 4 authors. Abstract read on arXiv.
+@misc{kalai2025why,
+  author       = {Kalai, Adam Tauman and Nachum, Ofir and Vempala, Santosh S. and Zhang, Edwin},
+  title        = {Why Language Models Hallucinate},
+  year         = {2025},
+  eprint       = {2509.04664},
+  archiveprefix = {arXiv},
+  version      = {1},
+  url          = {https://arxiv.org/abs/2509.04664v1},
+}
+
+% ===============================================================================================================
+% Statistics: bootstrap intervals over questions and the bound for zero events
+% ===============================================================================================================
+
+% check: Crossref 10.1007/978-1-4899-4541-9 (book, Springer US, 1993, ISBN 9780412042317 and 9781489945419). Chapter 13,
+% "Confidence intervals based on bootstrap percentiles", pp. 168-177, checked through its Crossref chapter DOI
+% 10.1007/978-1-4899-4541-9_13. No abstract exists.
+@book{efron1993introduction,
+  author       = {Efron, Bradley and Tibshirani, Robert J.},
+  title        = {An Introduction to the Bootstrap},
+  publisher    = {Springer US},
+  year         = {1993},
+  isbn         = {9780412042317},
+  doi          = {10.1007/978-1-4899-4541-9},
+}
+
+% check: Crossref 10.1111/j.1467-9868.2007.00593.x (J R Stat Soc Series B 69(3):369-390, 2007, 2 authors). Summary read
+% in Crossref.
+@article{field2007bootstrapping,
+  author       = {Field, C. A. and Welsh, A. H.},
+  title        = {Bootstrapping Clustered Data},
+  journal      = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  year         = {2007},
+  volume       = {69},
+  number       = {3},
+  pages        = {369--390},
+  doi          = {10.1111/j.1467-9868.2007.00593.x},
+}
+
+% check: arXiv API, 2411.00640v1 (2024-11-01), 1 author. Abstract read on arXiv.
+@misc{miller2024adding,
+  author       = {Miller, Evan},
+  title        = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  year         = {2024},
+  eprint       = {2411.00640},
+  archiveprefix = {arXiv},
+  version      = {1},
+  url          = {https://arxiv.org/abs/2411.00640v1},
+}
+
+% check: Crossref 10.1080/00031305.1997.10473947 (The American Statistician 51(2):137-139, 1997, 2 authors). Abstract
+% read in OpenAlex (none in Crossref).
+@article{jovanovic1997look,
+  author       = {Jovanovic, B. D. and Levy, P. S.},
+  title        = {A Look at the Rule of Three},
+  journal      = {The American Statistician},
+  year         = {1997},
+  volume       = {51},
+  number       = {2},
+  pages        = {137--139},
+  doi          = {10.1080/00031305.1997.10473947},
+}
+
+% check: Crossref 10.1136/bmj.311.7005.619 (BMJ 311(7005):619-620, 1995, 4 authors). Abstract read in Europe PMC (PMID
+% 7663258, PMC2550668); the full text was not read, because PMC, Europe PMC and bmj.com answered with bot checks.
+@article{eypasch1995probability,
+  author       = {Eypasch, Ernst and Lefering, Rolf and Kum, C. K. and Troidl, Hans},
+  title        = {Probability of adverse events that have not yet occurred: a statistical reminder},
+  journal      = {BMJ},
+  year         = {1995},
+  volume       = {311},
+  number       = {7005},
+  pages        = {619--620},
+  doi          = {10.1136/bmj.311.7005.619},
+}
+
+% ===============================================================================================================
+% Data sources: WHO
+% ===============================================================================================================
+
+% check (carried over from the analysis, 2026-12-21; page re-read 2026-12-21): the page lists the raw ICD-9 and ICD-10
+% files. File names, Last-Modified dates and download times are from the provenance records in questions.jsonl; a HEAD
+% request for morticd10_part1.zip on 2026-12-21 gave the same Last-Modified date and size.
+@misc{who2026mortalitydb,
+  author       = {{World Health Organization}},
+  title        = {{WHO} Mortality Database},
+  year         = {2026},
+  howpublished = {Raw data files morticd09.zip, morticd10\_part1.zip to morticd10\_part6.zip and mort\_country\_codes.zip,
+                  HTTP Last-Modified 2 September 2026, downloaded on 8 December 2026 for the question set},
+  url          = {https://www.who.int/data/data-collection-tools/who-mortality-database},
+  urldate      = {2026-12-08},
+  note         = {Checksums of every file are recorded with the questions in questions.jsonl},
+}
+
+% check (carried over from the analysis, 2026-12-21): the WHO page re-read on 2026-12-21 describes the documentation zip
+% as a PDF with information on the database, file specifications and the list of causes of death, last updated
+% 23 February 2026. The PDF itself was not opened for this bibliography.
+@misc{who2026mdbdoc,
+  author       = {{World Health Organization}},
+  title        = {{WHO} Mortality Database: documentation},
+  year         = {2026},
+  howpublished = {PDF file with information on the database, file specifications and lists of causes of death, last
+                  updated on 23 February 2026},
+  url          = {https://www.who.int/data/data-collection-tools/who-mortality-database},
+  urldate      = {2026-12-21},
+}
+
+% check (carried over from the analysis, 2026-12-21): cover "WHO methods and data sources for global burden of disease
+% estimates 2000-2023", WHO Geneva, September 2026; Table 2.1 "Standard loss functions used in Global Burden of Disease
+% studies and for WHO Global Health Estimates". The copy in the server cache has SHA-256 ce928a75...30d39c, the same as
+% the provenance record of the YLL questions; the URL answered 200 with Last-Modified 1 October 2026 on 2026-12-21.
+@report{who2026ghemethods,
+  author       = {{World Health Organization}},
+  title        = {{WHO} methods and data sources for global burden of disease estimates 2000-2023},
+  type         = {Global Health Estimates Technical Paper},
+  number       = {WHO/HSD/DDA/GHE/2026.3},
+  note         = {The running header gives WHO/HSD/DDA; the cover prints WHO/DSA/DDA. The YLL questions use the persons
+                  column of Table 2.1},
+  institution  = {World Health Organization},
+  location     = {Geneva},
+  date         = {2026-09},
+  url          = {https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_daly_methods.pdf},
+}
+
+% check (carried over from the analysis, 2026-12-21): the Gateway page re-read on 2026-12-21 names the data set
+% "European mortality database (MDB)", updated 23 October 2026, and points to the WHO/Europe Data Warehouse API and to
+% the Gateway's citation guidance. The API endpoint data_sets/HFAMDB answered 200 on 2026-12-21 with full name
+% "European mortality database (MDB)". API version and read date are from questions.jsonl.
+@misc{whoeurope2026hfamdb,
+  author       = {{WHO Regional Office for Europe}},
+  title        = {European mortality database ({MDB})},
+  year         = {2026},
+  howpublished = {Copenhagen: WHO Regional Office for Europe. Data set HFAMDB, read through the WHO/Europe Data Warehouse
+                  API v5 (version 5.0.0.75) on 8 December 2026; measures last updated on 23 October 2026},
+  url          = {https://gateway.euro.who.int/en/datasets/european-mortality-database/},
+  urldate      = {2026-12-08},
+}
+
+% check (carried over from the analysis; Crossref 10.1093/ije/dyy254 resolved again on 2026-12-21: Int J Epidemiol
+% 48(4):1367-1376, 4 authors). Crossref's title has an em dash, written here as a spaced hyphen. Abstract read in
+% Crossref.
+@article{martinez2019reflection,
+  author       = {Martinez, Ramon and Soliz, Patricia and Caixeta, Roberta and Ordunez, Pedro},
+  title        = {Reflection on modern methods: years of life lost due to premature mortality - a versatile and
+                  comprehensive measure for monitoring non-communicable disease mortality},
+  journal      = {International Journal of Epidemiology},
+  year         = {2019},
+  volume       = {48},
+  number       = {4},
+  pages        = {1367--1376},
+  doi          = {10.1093/ije/dyy254},
+}
+
+% ===============================================================================================================
+% Data sources: Health Canada
+% ===============================================================================================================
+
+% check: page read on 2026-12-21 (curl from this machine timed out; read with WebFetch). H1 "Canada Vigilance adverse
+% reaction online database", page details 2026-12-03. The licence is from the Open Government Portal record
+% 9cbaef00-b52c-4a70-9fed-d9aa8263ab74, read through its API on 2026-12-21: Open Government Licence - Canada.
+@online{hc2026cvdatabase,
+  author       = {{Health Canada}},
+  title        = {Canada Vigilance adverse reaction online database},
+  date         = {2026-12-03},
+  url          = {https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-database.html},
+  urldate      = {2026-12-21},
+  note         = {Released under the Open Government Licence - Canada},
+}
+
+% check: page answered 200 on 2026-12-21, title "Search the Canada Vigilance Adverse Reaction Online Database"; it states
+% "This database includes data from 1965-01-01 to 2026-08-31 only". The checks of 2026-12-09 in checks.md used this
+% search with the same cut-off.
+@online{hc2026cvsearch,
+  author       = {{Health Canada}},
+  title        = {Search the Canada Vigilance Adverse Reaction Online Database},
+  url          = {https://cvp-pcv.hc-sc.gc.ca/arq-rei/?lang=eng},
+  urldate      = {2026-12-09},
+  note         = {Data from 1965-01-01 to 2026-08-31 on the date of the checks},
+}
+
+% check: page read with WebFetch on 2026-12-21. H1 "Data extracts from the Canada Vigilance adverse reaction online
+% database", range "1965 to 2026-08-31", page details 2026-12-03. File name, Last-Modified and SHA-256 are from
+% questions.jsonl and DESIGN.md.
+@online{hc2026cvextract,
+  author       = {{Health Canada}},
+  title        = {Data extracts from the {Canada Vigilance} adverse reaction online database},
+  date         = {2026-12-03},
+  url          = {https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-database/canada-vigilance-online-database-data-extract.html},
+  urldate      = {2026-12-21},
+  note         = {Extract extract\_extrait.zip holding cvponline\_extract\_20260831.zip, data to 2026-08-31, HTTP
+                  Last-Modified 3 December 2026, SHA-256 ab86337068fb1f447d1aea144ce904a6c033ead63cb23523227d5cc63a3187b8},
+}
+
+% check: page read with WebFetch on 2026-12-21. H1 "Canada Vigilance Adverse Reaction Online Database - Data Structure",
+% page details 2025-05-29; it describes Reports.txt, Report_Drug.txt, Reactions.txt, Drug_Product.txt,
+% Drug_Product_Ingredients.txt and the lookup tables, and says all files are dollar-sign delimited and enclosed in quotes.
+@online{hc2025cvstructure,
+  author       = {{Health Canada}},
+  title        = {{Canada Vigilance} Adverse Reaction Online Database - Data Structure},
+  date         = {2025-05-29},
+  url          = {https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-database/canada-vigilance-adverse-reaction-online-database-data-structures.html},
+  urldate      = {2026-12-21},
+}
+
+% check: page read with WebFetch on 2026-12-21, linked from hc2026cvdatabase as the way to the search. H1 "Terms of use,
+% privacy statement, and interpretation of data to search the Canada vigilance adverse reaction online database", page
+% details 2022-09-01. It holds the caveats on incidence, risk, causality, under-reporting and duplicate reports.
+@online{hc2022cvinterpretation,
+  author       = {{Health Canada}},
+  title        = {Terms of use, privacy statement, and interpretation of data to search the {Canada} vigilance adverse
+                  reaction online database},
+  date         = {2022-09-01},
+  url          = {https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-database/medeffect-canada-caveat-privacy-statement-interpretation-data-search-canada-vigilance-adverse-reaction-online-database.html},
+  urldate      = {2026-12-21},
+}
+
+% ===============================================================================================================
+% Data sources: NCI-60 and CellMiner
+% ===============================================================================================================
+
+% check: Crossref 10.1038/nrc1951 (Nat Rev Cancer 6(10):813-823, 2006, 1 author). Abstract read in Europe PMC (PMID
+% 16990858).
+@article{shoemaker2006nci60,
+  author       = {Shoemaker, Robert H.},
+  title        = {The {NCI60} human tumour cell line anticancer drug screen},
+  journal      = {Nature Reviews Cancer},
+  year         = {2006},
+  volume       = {6},
+  number       = {10},
+  pages        = {813--823},
+  doi          = {10.1038/nrc1951},
+}
+
+% check: Crossref 10.1186/1471-2164-10-277 (BMC Genomics 10:277, 2009, 8 authors). Abstract read in Europe PMC (PMID
+% 19549304, PMC2709662). One of the two papers that nci60-mcp's README says CellMiner asks users to cite; that request
+% was not found on the CellMiner pages read on 2026-12-21.
+@article{shankavaram2009cellminer,
+  author       = {Shankavaram, Uma T. and Varma, Sudhir and Kane, David and Sunshine, Margot and Chary, Krishna K. and
+                  Reinhold, William C. and Pommier, Yves and Weinstein, John N.},
+  title        = {{CellMiner}: a relational database and query tool for the {NCI-60} cancer cell lines},
+  journal      = {BMC Genomics},
+  year         = {2009},
+  volume       = {10},
+  pages        = {277},
+  doi          = {10.1186/1471-2164-10-277},
+}
+
+% check: Crossref 10.1158/0008-5472.CAN-12-1370 (Cancer Res 72(14):3499-3511, 2012, 8 authors). Abstract read in
+% Crossref.
+@article{reinhold2012cellminer,
+  author       = {Reinhold, William C. and Sunshine, Margot and Liu, Hongfang and Varma, Sudhir and Kohn, Kurt W. and
+                  Morris, Joel and Doroshow, James and Pommier, Yves},
+  title        = {{CellMiner}: A Web-Based Suite of Genomic and Pharmacologic Tools to Explore Transcript and Drug
+                  Patterns in the {NCI-60} Cell Line Set},
+  journal      = {Cancer Research},
+  year         = {2012},
+  volume       = {72},
+  number       = {14},
+  pages        = {3499--3511},
+  doi          = {10.1158/0008-5472.CAN-12-1370},
+}
+
+% check: https://discover.nci.nih.gov/cellminer/ answered 200 on 2026-12-21 (page title "CellMiner - Analysis Tools |
+% Genomics and Pharmacology Facility"). The release notes page gave "Version 2026.2 - 10/31/2026" and "Database version:
+% v2.16". File names are from questions.jsonl; CellMiner's download server gave no Last-Modified date for them.
+@online{nci2026cellminer,
+  author       = {{Genomics and Pharmacology Facility, National Cancer Institute}},
+  title        = {{CellMiner} ({NCI-60})},
+  url          = {https://discover.nci.nih.gov/cellminer/},
+  urldate      = {2026-12-21},
+  note         = {Release 2026.2 of 31 October 2026, database version 2.16. The questions use DTP\_NCI60\_ZSCORE.zip and
+                  nci60\_RNA\_\_5\_Platform\_Gene\_Transcript\_Average\_z\_scores.zip, downloaded on 8 December 2026},
+}
+
+% ===============================================================================================================
+% The servers evaluated and the evaluation itself (all by the author of the report: competing interest)
+% ===============================================================================================================
+
+% check: GitHub API on 2026-12-21: public, MIT, description as in the title. Tag v0.1.2 points to commit
+% c2a665dccfbae03efff0dac60fbe8d382e8469eb; PyPI lists version 0.1.2 by Damir Iskakov, uploaded 2026-12-08T21:59Z.
+% servers.json pins who-europe-mcp==0.1.2.
+@misc{iskakov2026whoeuropemcp,
+  author       = {Iskakov, Damir},
+  title        = {{who-europe-mcp}: {MCP} server for the {WHO/Europe} Data Warehouse and the {WHO} Mortality
+                  Database, with a years-of-life-lost calculator},
+  year         = {2026},
+  version      = {0.1.2},
+  howpublished = {Software, MIT licence, built with Claude Code. The evaluation used version 0.1.2 from PyPI (tag v0.1.2,
+                  commit c2a665d)},
+  url          = {https://github.com/IskakovDamir/who-europe-mcp},
+}
+
+% check: GitHub API on 2026-12-21: public, MIT, description as in the title. Tag v0.1.2 points to commit
+% 671ccf6d0bdf8215d205f35148d29da9c57eafec; PyPI lists version 0.1.2 by Damir Iskakov, uploaded 2026-12-08T21:59Z.
+% servers.json pins canada-vigilance-mcp==0.1.2. Version 0.1.4 (tag on GitHub) holds the corrected ingredient rule.
+@misc{iskakov2026canadavigilancemcp,
+  author       = {Iskakov, Damir},
+  title        = {{canada-vigilance-mcp}: {MCP} server for product-level report counts and trends from {Health
+                  Canada}'s {Canada Vigilance} adverse reaction database},
+  year         = {2026},
+  version      = {0.1.2},
+  howpublished = {Software, MIT licence, built with Claude Code. The evaluation used version 0.1.2 from PyPI (tag v0.1.2,
+                  commit 671ccf6)},
+  url          = {https://github.com/IskakovDamir/canada-vigilance-mcp},
+}
+
+% check: GitHub API on 2026-12-21: public, MIT, description as in the title; commit
+% f9c2389723229fc071f2727458a59401138bae7d exists on GitHub, committed 2026-12-08T16:24:24Z. pyproject.toml at that
+% commit gives version 0.0.1. servers.json pins this commit.
+@misc{iskakov2026nci60mcp,
+  author       = {Iskakov, Damir},
+  title        = {{nci60-mcp}: {MCP} server for {NCI-60} drug activity, molecular profiles and drug-gene correlations
+                  from the {NCI} {CellMiner} database},
+  year         = {2026},
+  howpublished = {Software, MIT licence, built with Claude Code. The evaluation used commit f9c2389 from GitHub},
+  url          = {https://github.com/IskakovDamir/nci60-mcp},
+}
+
+% check: GitHub API on 2026-12-21: public, MIT, created 2026-12-09T15:44:20Z; main at
+% b415d9629e77a8fe9942252079656dd2946bfdd7 ("chore: add CITATION.cff"), the same as the local HEAD. The 540 run records
+% entered in commit 5c1867c. The report names the tag of the version it describes in its statement on data and code
+% availability, so this entry names only the commit of the run records.
+@misc{iskakov2026healthmcpeval,
+  author       = {Iskakov, Damir},
+  title        = {{health-mcp-eval}},
+  year         = {2026},
+  howpublished = {Design, questions, ground-truth code, run records, scores and report script; MIT licence for the code.
+                  Run records entered in commit 5c1867c},
+  url          = {https://github.com/IskakovDamir/health-mcp-eval},
+}
