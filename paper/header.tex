@@ -1,0 +1,38 @@
+% LaTeX header of paper/report.pdf, passed to pandoc by paper/build.py with --include-in-header.
+% The build sets A4, 11pt, the margins and the colours of links; this file sets the rest of the layout of the report.
+
+% Text font: TeX Gyre Pagella, an OpenType serif that ships with the TeX bundle tectonic downloads.
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+
+% Line spacing of 1.15 for the text, single spacing in captions and tables. A technical report has no line numbers.
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{caption}
+\captionsetup{font={small,singlespacing}, labelfont=bf}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\newcommand{\papertablefont}{\footnotesize}  % paper/filter.lua sets \scriptsize for a table too wide for this
+\AtBeginEnvironment{longtable}{\papertablefont\setstretch{1}\setlength{\tabcolsep}{4pt}}
+
+% The status of the report on every page, the title page included, and the page number at the foot.
+\newcommand{\reportnotice}{Technical report. Not peer reviewed.}
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\reportnotice}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\pagestyle{plain}
+
+% Figures fill the text width (paper/filter.lua sets their width); let large figures stay near their paragraph.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
