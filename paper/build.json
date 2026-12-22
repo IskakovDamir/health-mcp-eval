@@ -4,7 +4,7 @@
   "build_date": "2026-12-22",
   "source_date_epoch": 1797897600,
   "inputs": {
-    "paper/report.md": "b147819351971b10ade5f2cd0ed884a6ee910e95f9d9e7c78bb09c471eb8e456",
+    "paper/report.md": "7a2ad1aee6774280a3dd6406dc30e549c62b8bc94eef44fc863c333ef0c2b57d",
     "paper/references.bib": "8778a2aa54422a56bd9df3f346f5e73d36ed34daacbfddf0fb86945fd225fc75",
     "paper/header.tex": "bb2bc8e556c0a49d5b2836bdf4130cd33fb8be1e333347dbdae3c9221d095342",
     "paper/filter.lua": "031e280859590738a4b5e68e7227e4ead25de70c75825f36c0b91a86bcd8d1a9",
@@ -12,7 +12,7 @@
     "figures/correct_by_source.png": "26c4b991ac92bf027b4b8c98448849ec78d641ea2bad2106b94bc56dfc6ecd6d"
   },
   "output": {
-    "paper/report.pdf": "02c1c900ebd83965104f1ac066b59d7465844a02ee597eb97760c4272c1aff2c"
+    "paper/report.pdf": "cd3847f6b60ceffe7c73dc519e84aa13ac5d4cf53f9494b7271178048eb3c944"
   },
   "tools": {
     "pandoc": "3.9",
