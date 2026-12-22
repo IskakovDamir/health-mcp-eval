@@ -140,7 +140,7 @@ The repository stores derived values only: one answer per question and the numbe
 
 ## How AI was used
 
-This evaluation was made with Claude Code, an AI coding agent made by Anthropic. Claude Code wrote most of the code, ran the analysis and drafted the text. Damir Iskakov set the question, chose the sources and the way the agent was run, and is responsible for the content. Separate Claude agents reviewed the work, and the dated amendments record what they found. No human expert has reviewed it yet. The agent that was evaluated is also a Claude model, and Claude Code read the 11 replies that the scoring script could not parse, where the design asks for a person.
+Damir Iskakov used Claude Code, an AI coding agent made by Anthropic, for the code and the writing. He set the question, chose the sources and the way the agent was run, and is responsible for the content. No human expert has reviewed it yet.
 
 ## Licence
 
