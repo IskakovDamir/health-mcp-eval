@@ -1,26 +1,24 @@
 {
   "built_by": "uv run --with pypandoc_binary==1.17 paper/build.py --draft",
   "checked_by": "tests/test_paper_build.py and paper/build.py --check",
-  "build_date": "2026-12-21",
-  "source_date_epoch": 1797811200,
+  "build_date": "2026-12-22",
+  "source_date_epoch": 1797897600,
   "inputs": {
-    "paper/report.md": "8369f614a38a72373f485fdb5148b338d95c056ed6defbeb92058abad9777e33",
+    "paper/report.md": "f51d1af7c1be6ed6535530fea2572abb3eee31f8fe18d1ab6246209ee9fe2e29",
     "paper/references.bib": "8778a2aa54422a56bd9df3f346f5e73d36ed34daacbfddf0fb86945fd225fc75",
     "paper/header.tex": "bb2bc8e556c0a49d5b2836bdf4130cd33fb8be1e333347dbdae3c9221d095342",
     "paper/filter.lua": "031e280859590738a4b5e68e7227e4ead25de70c75825f36c0b91a86bcd8d1a9",
-    "paper/build.py": "cc00947366a474bc8d495fbc3b5c40a715a841a4d3bc88965e0a817465d8a965",
+    "paper/build.py": "b7a53cd170ace4484f514fef861b1e8ffa693b747db66976e5679a1ccc3168d6",
     "figures/correct_by_source.png": "26c4b991ac92bf027b4b8c98448849ec78d641ea2bad2106b94bc56dfc6ecd6d"
   },
   "output": {
-    "paper/report.pdf": "c936c02d12adc287406e89c8ed793fd8f29184850bb0aab7bae7f00920e7fea0"
+    "paper/report.pdf": "5dd0f73c2d43048d5614e207fbae027009833384388d3a184ba995fc52ba71e4"
   },
   "tools": {
     "pandoc": "3.9",
     "pypandoc_binary": "1.17",
     "tectonic": "0.17.0",
-    "tectonic_bundle": {
-      "https://relay.fullyjustified.net/default_bundle_v33.tar": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c"
-    },
+    "tectonic_bundle": "not found in $TECTONIC_CACHE_DIR",
     "citation_style": "pandoc's built-in Chicago Manual of Style author-date"
   },
   "draft": [
