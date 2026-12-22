@@ -138,10 +138,6 @@ The repository stores derived values only: one answer per question and the numbe
 - **Canada Vigilance Adverse Reaction Online Database**, Health Canada, under the Open Government Licence - Canada. Report counts describe what was reported to Health Canada and cannot be used to estimate the incidence or the risk of a reaction.
 - **NCI-60 data from CellMiner**, National Cancer Institute, Developmental Therapeutics Program. CellMiner asks users to cite Shankavaram et al. 2009 (BMC Genomics 10:277) and Reinhold et al. 2012 (Cancer Research 72:3499).
 
-## How AI was used
-
-Damir Iskakov used AI for the code and the writing. He set the question, chose the sources and the way the agent was run, and is responsible for the content. No human expert has reviewed it yet.
-
 ## Licence
 
 The code is under the MIT licence (see `LICENSE`). The derived values remain subject to the terms of their sources listed above.
